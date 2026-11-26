@@ -16,14 +16,14 @@ Implement Plot Passport as a static TypeScript SPA (Vite build, `index.html` + `
   - Create `src/test/` directory. Add `vitest.config.ts` configured to use `happy-dom` as the test environment.
   - _Requirements: 1.1, 2.6, 3.1_
 
-- [-] 2. Initialise git repository
+- [x] 2. Initialise git repository
   - Run `git init` in the project root.
   - Create a `.gitignore` that ignores `node_modules/`, `dist/`, `*.pem`, and `*-key.pem` (TLS certificates and private keys must never be committed). The `.kiro/` directory must NOT be listed in `.gitignore` — the .kiro directory and all spec files must be tracked.
   - Stage all scaffolded files from task 1 and commit with message `"chore: initial scaffold"`.
   - _Requirements: 3.2, 3.5_
 
-- [ ] 3. Create steering files and agent hook
-  - [ ] 3.1 Create `.kiro/steering/product.md`
+- [x] 3. Create steering files and agent hook
+  - [x] 3.1 Create `.kiro/steering/product.md`
     - Document that Plot Passport is a Phase 1 hackathon SPA for offline plot capture, forest-loss screening, and signed passport creation.
     - State the demo-data-only rule: all plots are synthetic; always label cooperative data "Koperasi Kopi Demo Kintamani — demo data"; never store real farmer names or real plot identifiers.
     - Record the exact text of the four mandatory UI labels: `File_Integrity_Label` ("File integrity — unchanged since signed"), `Satellite_Risk_Label` ("Satellite risk screening — pre-check only, not proof"), `EUDR_Compliance_Label` ("EUDR compliance — NOT claimed"), and `KnownKey_Label` ("Key provenance — known cooperative demo key" / "Key provenance — unknown signer").

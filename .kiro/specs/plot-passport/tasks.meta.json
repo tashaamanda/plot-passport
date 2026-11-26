@@ -18,6 +18,35 @@
         "executionId": "41067a0f-fbfc-4ee1-976f-6bd27a6fc432",
         "chatSessionId": "sess_bf4bffd2-9aea-4d2e-942e-a1a7b9de15dd",
         "timestamp": 1795702965568
+      },
+      {
+        "executionId": "41067a0f-fbfc-4ee1-976f-6bd27a6fc432",
+        "chatSessionId": "sess_bf4bffd2-9aea-4d2e-942e-a1a7b9de15dd",
+        "timestamp": 1795703764693
+      }
+    ],
+    "3. Create steering files and agent hook": [
+      {
+        "executionId": "75a9f12d-e2a4-48d5-aef3-826933d40e13",
+        "chatSessionId": "sess_a010c599-9bd7-4770-814d-8c56f6dae410",
+        "timestamp": 1795703973849
+      },
+      {
+        "executionId": "75a9f12d-e2a4-48d5-aef3-826933d40e13",
+        "chatSessionId": "sess_a010c599-9bd7-4770-814d-8c56f6dae410",
+        "timestamp": 1795704231932
+      }
+    ],
+    "3.1 Create `.kiro/steering/product.md`": [
+      {
+        "executionId": "8bf4cb2c-c6ee-4adc-b482-4e540d5184b5",
+        "chatSessionId": "sess_54b2a1a6-6eae-4c7a-b35b-4f5d7c93bee4",
+        "timestamp": 1795704243159
+      },
+      {
+        "executionId": "8bf4cb2c-c6ee-4adc-b482-4e540d5184b5",
+        "chatSessionId": "sess_54b2a1a6-6eae-4c7a-b35b-4f5d7c93bee4",
+        "timestamp": 1795704688203
       }
     ]
   }
