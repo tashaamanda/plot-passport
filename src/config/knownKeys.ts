@@ -7,4 +7,6 @@ export const KNOWN_KEYS: string[] = [
   "1OUcbBRpCEa3Ab2rKYWW3zzI2cQRdnMjzsVtxHAmQ5c",
   // Tasha's demo iPhone (hosted origin)
   "xKB5SpMB8i0wEdo18tyq9YX1SeCuohrEhzS0fVQf6UU",
+  // Tasha's demo iPhone (hosted origin), regenerated
+  "_bM2wRR7MhaTX7SAnZGH1E4kOskfh4GlxVMpVwV8-iQ",
 ];
