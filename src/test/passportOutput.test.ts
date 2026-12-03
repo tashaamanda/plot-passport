@@ -62,3 +62,27 @@ describe("device key (Technical details in the signed card)", () => {
     expect(got).toBe("abc");
   });
 });
+describe("Next step block in the signed card", () => {
+  beforeEach(() => {
+    const html = readFileSync(resolve(__dirname, "../../index.html"), "utf8");
+    document.body.innerHTML = html.match(/<body>([\s\S]*)<\/body>/)![1].replace(/<script[\s\S]*?<\/script>/g, "");
+  });
+  it("sits inside #passport (hidden before signing) between Download and Technical details", () => {
+    const passport = document.getElementById("passport")!;
+    expect(passport.classList.contains("hidden")).toBe(true);
+    const next = passport.querySelector("#next-step")!;
+    expect(next.querySelector("h3")!.textContent).toBe("Next: the buyer checks it");
+    expect(next.querySelector("p")!.textContent).toBe(
+      "Show this QR or send the file to the buyer. They open the verify page to check it."
+    );
+    const link = next.querySelector("a")!;
+    expect(link.textContent).toBe("Open the verify page");
+    expect(link.getAttribute("href")).toBe("./verify.html");
+    const kids = [...passport.children];
+    const i = (el: Element) => kids.indexOf(el);
+    expect(i(next)).toBeGreaterThan(i(document.getElementById("btn-download")!));
+    expect(i(next)).toBeLessThan(i(document.getElementById("device-details")!));
+    showPassportOutput(true);
+    expect(passport.classList.contains("hidden")).toBe(false);
+  });
+});

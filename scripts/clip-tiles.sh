@@ -8,7 +8,7 @@
 #   JRC:    https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/FOREST/GFC2020/LATEST/tiles/JRC_GFC2020_V4_N0_E110.tif  (JRC GFC2020 V4, tile N0_E110, ~258 MB source, no login)
 #
 # Dataset versions: Hansen GFC-2024-v1.12, JRC/GFC2020/V4
-# Note: Hansen GFC-2024-v1.13 does not exist (HTTP 404, checked 2 Dec); v1.12 is used instead.
+# Note: v1.12 is pinned. A newer release, GFC-2025-v1.13 (loss through 2025), exists, but the demo was built and checked on v1.12.
 #
 # Clipped file sizes (recorded 2 Dec after running):
 #   (both written with -co COMPRESS=DEFLATE, no predictor)

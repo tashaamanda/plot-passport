@@ -9,6 +9,7 @@ import { Html5Qrcode } from "html5-qrcode";
 import { createVerifier } from "./verifier";
 import type { VerificationResult } from "./verifier";
 import { computePlotFacts, formatArea, formatCentre } from "./plotFacts";
+import { initHeaderScroll } from "./headerScroll";
 
 /** Shown ONLY when the signature is valid. */
 export const File_Integrity_Label = "File integrity — unchanged since signed";
@@ -296,5 +297,6 @@ export function initVerifierPage(): void {
 }
 
 if (typeof document !== "undefined" && document.getElementById("verify-result")) {
+  initHeaderScroll();
   initVerifierPage();
 }

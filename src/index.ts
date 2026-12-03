@@ -16,6 +16,7 @@ import { detectCryptoBackend } from "./crypto/adapter";
 import { polygonCoverage, noDataResult, NO_DATA_MESSAGE } from "./coverage";
 import { computePlotFacts, formatArea, formatCentre } from "./plotFacts";
 import { DEMO_LOCATIONS, DEMO_ZOOM } from "./config/demoLocations";
+import { initHeaderScroll } from "./headerScroll";
 
 export const SATELLITE_RISK_LABEL = "Satellite risk screening — pre-check only, not proof";
 
@@ -154,6 +155,7 @@ export function plotFactLines(polygon: GeoJSONPolygon): [string, string, string]
 }
 
 function main(): void {
+  initHeaderScroll();
   const map = createMapModule();
   const signer = createSigner();
 

@@ -119,6 +119,8 @@ h1, h2, h3, p { margin: 0; }
 :focus:not(:focus-visible) { outline: none; }
 
 /* ---------- Header ---------- */
+/* Desktop: the bar wrapper is invisible to layout (header flex row unchanged). */
+.app-bar { display: contents; }
 .app-header {
   background: var(--paper);
   border-bottom: 1px solid var(--hairline);
@@ -402,6 +404,11 @@ textarea {
   padding: var(--space-3);
 }
 #btn-download { width: 100%; margin-top: var(--space-2); }
+/* Next step: quiet pointer to the verify page, below the download button */
+.next-step { width: 100%; display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+.next-step h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+.next-step p { font-size: var(--text-sm); line-height: 1.45; color: var(--ink-soft); }
+.next-step .btn { width: 100%; margin-top: var(--space-1); text-decoration: none; }
 
 /* Leaflet chrome */
 .leaflet-container { font-family: var(--font-sans); font-size: var(--text-xs); }
@@ -558,6 +565,33 @@ textarea {
 
 /* Capture layout: tablet and up = map left, panel right */
 @media (max-width: 767px) {
+  /* Pinned slim header: only the 48px bar (wordmark + nav link) sticks; the
+     co-op line scrolls away. The header box itself drops out so the bar is
+     sticky relative to the whole page, not just the header. */
+  :root { --pin-h: calc(48px + env(safe-area-inset-top, 0px)); }
+  html { scroll-padding-top: calc(var(--pin-h) + var(--space-2)); }
+  .app-header { display: contents; }
+  .app-bar {
+    display: flex;
+    align-items: center;
+    column-gap: var(--space-4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--pin-h);
+    padding: env(safe-area-inset-top, 0px) max(var(--space-4), env(safe-area-inset-right, 0px)) 0 max(var(--space-4), env(safe-area-inset-left, 0px));
+    background: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-fade) ease-out;
+  }
+  html.is-scrolled .app-bar { border-bottom-color: var(--hairline); }
+  .app-header .coop {
+    background: var(--paper);
+    padding: 0 max(var(--space-4), env(safe-area-inset-right, 0px)) var(--space-2) max(var(--space-4), env(safe-area-inset-left, 0px));
+    border-bottom: 1px solid var(--hairline);
+  }
+  #crypto-fallback { margin: var(--space-1) var(--space-4); width: fit-content; }
+  #screening, #passport { scroll-margin-top: calc(var(--pin-h) + var(--space-2)); }
   .leaflet-bottom .leaflet-control:last-child { margin-bottom: calc(var(--space-4) + var(--space-3)); }
   .map-legend .legend-source { display: none; }
   .map-legend.expanded .legend-source { display: block; }

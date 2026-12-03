@@ -8,10 +8,12 @@
   </head>
   <body>
     <header class="app-header">
-      <h1><a class="wordmark" href="./" aria-label="Plot Passport home" title="Plot Passport home">Plot Passport</a></h1>
+      <div class="app-bar">
+        <h1><a class="wordmark" href="./" aria-label="Plot Passport home" title="Plot Passport home">Plot Passport</a></h1>
+        <a class="header-link" href="./verify.html">Verify a passport</a>
+      </div>
       <div id="coop-label" class="coop">Koperasi Kopi Demo Kintamani — demo data</div>
       <div id="crypto-fallback" class="hidden">Using software crypto fallback</div>
-      <a class="header-link" href="./verify.html">Verify a passport</a>
     </header>
     <main class="capture">
       <div class="map-wrap">
@@ -58,6 +60,11 @@
             <textarea id="passport-json" readonly></textarea>
           </div>
           <button id="btn-download" class="btn btn-primary" type="button">Download passport (.json)</button>
+          <section id="next-step" class="next-step" aria-labelledby="next-step-title">
+            <h3 id="next-step-title">Next: the buyer checks it</h3>
+            <p>Show this QR or send the file to the buyer. They open the verify page to check it.</p>
+            <a id="link-open-verify" class="btn" href="./verify.html">Open the verify page</a>
+          </section>
           <details id="device-details" class="disclosure">
             <summary>Technical details</summary>
             <dl>

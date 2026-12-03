@@ -46,7 +46,7 @@ It stitches together parts that don't usually meet: a phone browser working offl
 ```bash
 npm install
 npm run dev          # http://localhost:5173 (capture) and /verify.html
-npx vitest --run     # unit, property-based and end-to-end tests
+npx vitest --run     # unit, property-based and full-flow integration tests
 npm run build        # production build in dist/
 ```
 
