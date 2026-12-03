@@ -9,9 +9,9 @@ This document is a standing instruction for any AI agent working on this codebas
 | Layer | Library / Tool | Notes |
 |---|---|---|
 | Build | Vite + TypeScript | SPA, no SSR. Two entry points: `index.html` and `verify.html`. |
-| Map | Leaflet + Leaflet.draw | **No base layer of any kind.** Plain `#f0ede8` background only — see Map Background Rule below. |
+| Map | Leaflet + Leaflet.draw | **No base map or tile service of any kind.** Plain `#f0ede8` background; the only allowed overlays are drawn locally from the cached Hansen/JRC tiles — see Map Background Rule below. |
 | Raster | geotiff.js **v2** | Used to parse Hansen and JRC GeoTIFF tiles via `fromArrayBuffer` and `readRasters`. |
-| Geometry | Turf.js | Only the three functions imported from the project: `kinks`, `booleanIntersects`, `bbox`. Do not add other Turf modules without explicit instruction. |
+| Geometry | Turf.js | Only the four functions imported from the project: `kinks`, `booleanIntersects`, `bbox`, `area` (`@turf/area`, display-only plot area). Do not add other Turf modules without explicit instruction. |
 | Crypto | Web Crypto API / `@noble/ed25519` | Abstracted behind a `CryptoAdapter` interface. `detectCryptoBackend()` tries `crypto.subtle.generateKey({ name: "Ed25519" }, ...)` first; falls back to `@noble/ed25519` if the browser does not support the Ed25519 curve in `SubtleCrypto`. The active backend is exposed so the UI can display a "Using software crypto fallback" indicator when the noble path is active. |
 | QR encode | `qrcode` | Renders to a `<canvas>` element at error-correction level L. |
 | QR decode | `html5-qrcode` | Used in `verify.html` for camera-based passport scanning. |
@@ -21,7 +21,10 @@ This document is a standing instruction for any AI agent working on this codebas
 
 ## Map Background Rule
 
-The map background is a **plain `#f0ede8` CSS colour**. There is no `TileLayer`, no raster base layer, no OpenStreetMap tiles, no satellite imagery, and no external tile server of any kind. This is deliberate — it eliminates any dependency on tile-service accounts, usage policies, or caching.
+The map background is a **plain `#f0ede8` CSS colour**. No base map or tile service of any kind. Allowed: overlays drawn locally from the cached Hansen and JRC tiles.
+
+- There is no `TileLayer`, no raster base layer, no OpenStreetMap tiles, no satellite imagery, and no external tile server. This eliminates any dependency on tile-service accounts, usage policies, or caching.
+- The permitted overlays are drawn to a canvas from the already-cached Hansen and JRC GeoTIFF buffers (JRC 2020 forest baseline, Hansen loss since 2021) plus the dashed coverage outline. They read the same cached buffers as `ForestScreener` (read-only) and need no network.
 
 **Do not add a base layer.** This rule must not be overridden by any refactor or "improvement".
 
@@ -32,7 +35,7 @@ The map background is a **plain `#f0ede8` CSS colour**. There is no `TileLayer`,
 **The app must function with no network connection once tiles are cached.**
 
 - All raster data (Hansen and JRC tiles) is downloaded once over Wi-Fi and stored in the browser Cache API.
-- No external API calls are permitted during screening. The `ForestScreener` reads only from cached tile buffers.
+- No external API calls are permitted during screening. The `ForestScreener` reads only from cached tile buffers. The map overlay likewise draws only from those cached buffers.
 - The Service Worker intercepts tile requests and serves them from cache; it must not fall through to the network for tile fetches.
 - If tiles are not cached, the app shows "Forest screening unavailable — please connect to Wi-Fi to download data" and blocks screening — it does not attempt a live fetch.
 

@@ -13,6 +13,9 @@ import { createSigner, type GeoJSONPolygon, type PlotPassport } from "./signer";
 import { qrModule } from "./qrModule";
 import { tilesReady } from "./tileManager";
 import { detectCryptoBackend } from "./crypto/adapter";
+import { polygonCoverage, noDataResult, NO_DATA_MESSAGE } from "./coverage";
+import { computePlotFacts, formatArea, formatCentre } from "./plotFacts";
+import { DEMO_LOCATIONS, DEMO_ZOOM } from "./config/demoLocations";
 
 export const SATELLITE_RISK_LABEL = "Satellite risk screening — pre-check only, not proof";
 
@@ -51,6 +54,73 @@ export function showPassportOutput(rendered: boolean): void {
   show($("btn-download"), true);
 }
 
+export type Step = "draw" | "close" | "save" | "sign" | "done";
+export const STEP_ORDER: Step[] = ["draw", "close", "save", "sign"];
+export const STEP_TEXT: Record<Step, string> = {
+  draw: "Draw plot",
+  close: "Close boundary",
+  save: "Save & screen",
+  sign: "Confirm & sign",
+  done: "Passport signed",
+};
+
+/** Which action is the current one, given the flow state. */
+export function currentStep(state: {
+  signed: boolean;
+  screened: boolean;
+  hasPolygon: boolean;
+  drawing: boolean;
+}): Step {
+  if (state.drawing) return "close";
+  if (state.signed) return "done";
+  if (state.screened) return "sign";
+  if (state.hasPolygon) return "save";
+  return "draw";
+}
+
+/** Highlight the current action button (filled) and update the step indicator. */
+export function applyStep(step: Step): void {
+  const ids: Record<Exclude<Step, "done">, string> = {
+    draw: "btn-draw",
+    close: "btn-close",
+    save: "btn-save",
+    sign: "btn-sign",
+  };
+  for (const key of STEP_ORDER) {
+    document.getElementById(ids[key as Exclude<Step, "done">])?.classList.toggle("current", key === step);
+  }
+  const idx = step === "done" ? STEP_ORDER.length : STEP_ORDER.indexOf(step);
+  document.querySelectorAll<HTMLElement>("#step-indicator li").forEach((li, i) => {
+    li.classList.toggle("current", i === idx);
+    li.classList.toggle("done", i < idx);
+    if (i === idx) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+  });
+  const text = document.getElementById("step-text");
+  if (text) text.textContent = STEP_TEXT[step];
+}
+
+/**
+ * Size the QR canvas so each module covers a whole number of device pixels
+ * (crisp edges), without ever exceeding the available CSS width. The canvas
+ * bitmap, including its quiet zone, is never altered.
+ */
+export function fitQrCanvas(canvas: HTMLCanvasElement, availCssWidth: number, dpr = 1): void {
+  const QR_SCALE = 4; // qrcode's default pixels per module
+  if (!canvas.width || canvas.width % QR_SCALE !== 0 || availCssWidth <= 0) return;
+  const modules = canvas.width / QR_SCALE; // includes the 4-module quiet zone each side
+  const perModule = Math.max(1, Math.floor((availCssWidth * dpr) / modules));
+  const cssWidth = (modules * perModule) / dpr;
+  canvas.style.width = `${cssWidth}px`;
+  canvas.style.height = `${cssWidth}px`;
+}
+
+/** Display-only plot facts (never part of the signed passport). */
+export function plotFactLines(polygon: GeoJSONPolygon): [string, string, string] {
+  const f = computePlotFacts(polygon);
+  return [`Area: ${formatArea(f.areaHa)}`, `Centre: ${formatCentre(f.centre)}`, `Corners: ${f.corners}`];
+}
+
 function main(): void {
   const map = createMapModule();
   const signer = createSigner();
@@ -75,6 +145,24 @@ function main(): void {
   let savedPolygon: GeoJSONPolygon | null = null;
   let screening: ScreeningResult | null = null;
   let passport: PlotPassport | null = null;
+  let hasPolygon = false;
+  let drawing = false;
+  const mapHint = $("map-hint");
+
+  function refreshStep(): void {
+    applyStep(
+      currentStep({
+        signed: passport !== null,
+        screened: screening !== null && screening.status !== "unavailable",
+        hasPolygon,
+        drawing,
+      })
+    );
+    btnSign.disabled = !(savedPolygon && screening && screening.status !== "unavailable");
+    show(mapHint, !drawing && !hasPolygon);
+    // Once signed, the action bar must not overlay the QR card / download button.
+    document.querySelector(".capture")?.classList.toggle("is-signed", passport !== null && !drawing);
+  }
 
   map.init("map");
 
@@ -82,13 +170,46 @@ function main(): void {
     errorEl.textContent = "";
     show(screeningBox, false);
     show(passportBox, false);
-    show(btnSign, false);
     savedPolygon = null;
     screening = null;
     passport = null;
+    refreshStep();
   }
 
-  map.onPolygonChange(() => clearOutputs());
+  const factsBox = $("plot-facts");
+  function showPlotFacts(polygon: GeoJSONPolygon | null): void {
+    if (!polygon) {
+      show(factsBox, false);
+      return;
+    }
+    try {
+      const [area, centre, corners] = plotFactLines(polygon);
+      $("plot-area").textContent = area;
+      $("plot-centre").textContent = centre;
+      $("plot-corners").textContent = corners;
+      show(factsBox, true);
+    } catch {
+      show(factsBox, false);
+    }
+  }
+  map.onPolygonChange((polygon) => {
+    hasPolygon = polygon !== null;
+    clearOutputs();
+    showPlotFacts(polygon);
+  });
+
+  // --- Demo locations: pan the map only (an in-progress drawing is kept) ---
+  $("btn-demo-loss").addEventListener("click", () => {
+    map.goTo(DEMO_LOCATIONS[0].lat, DEMO_LOCATIONS[0].lng, DEMO_ZOOM);
+  });
+  $("btn-demo-intact").addEventListener("click", () => {
+    map.goTo(DEMO_LOCATIONS[1].lat, DEMO_LOCATIONS[1].lng, DEMO_ZOOM);
+  });
+  map.onDrawStateChange((active) => {
+    drawing = active;
+    if (active) show(factsBox, false); // facts belong to a closed boundary
+    refreshStep();
+  });
 
   // --- Crypto fallback indicator -----------------------------------------
   detectCryptoBackend()
@@ -99,6 +220,13 @@ function main(): void {
   function setTilesReady(): void {
     btnDraw.disabled = false;
     tilesStatus.textContent = "Offline satellite data ready";
+    tilesStatus.className = "map-overlay";
+    map.refreshOverlay(); // tiles just became available: draw the satellite data
+  }
+
+  function setTilesUnavailable(): void {
+    tilesStatus.textContent = "Forest screening unavailable — please connect to Wi-Fi to download data";
+    tilesStatus.className = "map-overlay warn";
   }
 
   if ("serviceWorker" in navigator) {
@@ -113,11 +241,9 @@ function main(): void {
   tilesReady()
     .then((ready) => {
       if (ready) setTilesReady();
-      else tilesStatus.textContent = "Forest screening unavailable — please connect to Wi-Fi to download data";
+      else setTilesUnavailable();
     })
-    .catch(() => {
-      tilesStatus.textContent = "Forest screening unavailable — please connect to Wi-Fi to download data";
-    });
+    .catch(() => setTilesUnavailable());
 
   // --- Controls ------------------------------------------------------------
   btnDraw.addEventListener("click", () => {
@@ -142,14 +268,23 @@ function main(): void {
 
     btnSave.disabled = true;
     try {
-      const result = await forestScreener.screen(polygon);
+      // Coverage guard: any corner outside the cached tiles -> no screening, no signing.
+      const outOfCoverage = polygonCoverage(polygon) !== "inside";
+      const result = outOfCoverage ? noDataResult() : await forestScreener.screen(polygon);
       savedPolygon = polygon;
       screening = result;
-      screeningResultEl.textContent = SCREENING_MESSAGES[result.status] ?? result.label;
+      screeningResultEl.textContent = outOfCoverage
+        ? NO_DATA_MESSAGE
+        : (SCREENING_MESSAGES[result.status] ?? result.label);
       satelliteLabelEl.textContent = SATELLITE_RISK_LABEL;
-      $("screening-time").textContent = `Screening time: ${Math.round(result.durationMs)} ms`;
+      $("screening-time").textContent = outOfCoverage
+        ? ""
+        : `Screening time: ${Math.round(result.durationMs)} ms`;
+      screeningBox.classList.toggle("warn", result.status !== "no_loss");
       show(screeningBox, true);
-      show(btnSign, result.status !== "unavailable");
+      refreshStep();
+      // Bring the result fully above the fixed action bar (CSS scroll-margin-bottom).
+      screeningBox.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
     } catch (err) {
       console.error("Screening failed", err);
       const cached = await tilesReady().catch(() => false);
@@ -159,25 +294,54 @@ function main(): void {
     }
   });
 
+  function fitQr(): void {
+    // Available width = card content width minus the QR frame's own padding and border.
+    const box = qrCanvas.parentElement;
+    const card = box?.parentElement;
+    let avail = 300;
+    if (box && card) {
+      const num = (v: string): number => parseFloat(v) || 0;
+      const cs = getComputedStyle(card);
+      const bs = getComputedStyle(box);
+      avail =
+        card.clientWidth -
+        num(cs.paddingLeft) -
+        num(cs.paddingRight) -
+        num(bs.paddingLeft) -
+        num(bs.paddingRight) -
+        num(bs.borderLeftWidth) -
+        num(bs.borderRightWidth);
+    }
+    fitQrCanvas(qrCanvas, Math.min(avail, 240), window.devicePixelRatio || 1);
+  }
+  window.addEventListener("resize", () => {
+    if (!passportBox.classList.contains("hidden") && !qrCanvas.classList.contains("hidden")) fitQr();
+  });
+
   btnSign.addEventListener("click", async () => {
-    if (!savedPolygon || !screening) return;
+    if (!savedPolygon || !screening || screening.status === "unavailable") return;
     btnSign.disabled = true;
     try {
       passport = await signer.sign(savedPolygon, screening);
       const rendered = await qrModule.tryRenderQR(passport, qrCanvas);
       showPassportOutput(rendered);
-      if (!rendered) jsonArea.value = qrModule.toJSON(passport);
+      if (rendered) fitQr();
+      else jsonArea.value = qrModule.toJSON(passport);
+      refreshStep();
+      passportBox.scrollIntoView?.({ block: "start", behavior: "smooth" });
     } catch (err) {
       console.error(err);
       errorEl.textContent = "Could not sign the plot passport";
     } finally {
-      btnSign.disabled = false;
+      refreshStep();
     }
   });
 
   btnDownload.addEventListener("click", () => {
     if (passport) qrModule.downloadJSON(passport);
   });
+
+  refreshStep();
 }
 
 if (typeof document !== "undefined" && document.getElementById("map")) {

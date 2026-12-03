@@ -14,6 +14,11 @@ import {
   renderResult,
   submitPassport,
   File_Integrity_Label,
+  File_Integrity_Label_Unverified,
+  KnownKey_Label_Unverified,
+  Status_Unreadable,
+  integrityLabel,
+  keyProvenanceLabel,
   Satellite_Risk_Label,
   EUDR_Compliance_Label,
   KnownKey_Label_Known,
@@ -21,6 +26,8 @@ import {
   Disclaimer,
   Status_Valid,
   Status_Invalid,
+  Signer_Not_Verified,
+  signerLine,
 } from "../verify";
 import { PARSE_ERROR } from "../verifier";
 import type { PlotPassport } from "../signer";
@@ -38,8 +45,8 @@ const passport = {
 
 const text = (id: string) => document.getElementById(id)!.textContent;
 
-function expectAlwaysPresent(knownLabel: string) {
-  expect(text("file-integrity-label")).toBe(File_Integrity_Label);
+function expectAlwaysPresent(knownLabel: string, integrity: string) {
+  expect(text("file-integrity-label")).toBe(integrity);
   expect(text("satellite-risk-label")).toBe(Satellite_Risk_Label);
   expect(text("eudr-compliance-label")).toBe(EUDR_Compliance_Label);
   expect(text("known-key-label")).toBe(knownLabel);
@@ -57,9 +64,9 @@ describe("verify page", () => {
   it("valid result shows status, labels, signer and full public key", () => {
     renderResult({ valid: true, passport, errorMessage: null, knownKeyResult: true });
     expect(text("verify-status")).toBe(Status_Valid);
-    expect(text("signer-label")).toBe(passport.signer_label);
+    expect(text("signer-label")).toBe(`${passport.signer_label} (claimed in the file, not verified)`);
     expect(text("public-key")).toBe(passport.public_key);
-    expectAlwaysPresent(KnownKey_Label_Known);
+    expectAlwaysPresent(KnownKey_Label_Known, File_Integrity_Label);
   });
 
   it("invalid-signature result shows invalid status and all labels", () => {
@@ -71,25 +78,111 @@ describe("verify page", () => {
     });
     expect(text("verify-status")).toBe(Status_Invalid);
     expect(text("public-key")).toBe(passport.public_key);
-    expectAlwaysPresent(KnownKey_Label_Unknown);
+    expectAlwaysPresent(KnownKey_Label_Unverified, File_Integrity_Label_Unverified);
   });
 
   it("parse error shows error message, unknown-signer label and all labels", async () => {
     await submitPassport("not json");
     expect(text("verify-error")).toBe(PARSE_ERROR);
-    expect(text("verify-status")).toBe(Status_Invalid);
-    expectAlwaysPresent(KnownKey_Label_Unknown);
+    expect(text("verify-status")).toBe(Status_Unreadable);
+    expectAlwaysPresent(KnownKey_Label_Unknown, File_Integrity_Label_Unverified);
   });
 
   it("renders labels before any submission", () => {
     renderResult(null);
-    expectAlwaysPresent(KnownKey_Label_Unknown);
+    expectAlwaysPresent(KnownKey_Label_Unknown, File_Integrity_Label_Unverified);
   });
 
   it("does not interpret passport content as HTML", () => {
     const evil = { ...passport, signer_label: "<img src=x onerror=alert(1)>" } as PlotPassport;
     renderResult({ valid: true, passport: evil, errorMessage: null, knownKeyResult: true });
     expect(document.querySelector("#signer-label img")).toBeNull();
-    expect(text("signer-label")).toBe(evil.signer_label);
+    expect(text("signer-label")).toBe(`${evil.signer_label} (claimed in the file, not verified)`);
+  });
+
+  const signedPassport = {
+    ...passport,
+    screening_result: "loss_detected",
+  } as unknown as PlotPassport;
+  const visible = (id: string) => !document.getElementById(id)!.classList.contains("hidden");
+
+  it("integrity label says 'unchanged' only for a valid signature", () => {
+    expect(integrityLabel({ valid: true, passport, errorMessage: null, knownKeyResult: true })).toBe(
+      "File integrity — unchanged since signed"
+    );
+    expect(integrityLabel({ valid: false, passport, errorMessage: "x", knownKeyResult: true })).toBe(
+      "File integrity — could not verify integrity"
+    );
+    expect(integrityLabel({ valid: false, passport: null, errorMessage: "x", knownKeyResult: null })).toBe(
+      "File integrity — could not verify integrity"
+    );
+    expect(integrityLabel(null)).toBe("File integrity — could not verify integrity");
+  });
+
+  it("invalid record never shows a known-key match, even when the claimed key is known", () => {
+    const r = { valid: false, passport: signedPassport, errorMessage: "x", knownKeyResult: true };
+    expect(keyProvenanceLabel(r)).toBe(KnownKey_Label_Unverified);
+    renderResult(r, "{...}");
+    expect(text("known-key-label")).not.toBe(KnownKey_Label_Known);
+    expect(text("signer-line")).toBe("");
+    expect(text("screening-label")).toBe("");
+    expect(text("tech-note")).toMatch(/unverified/i);
+    expect(text("raw-json")).toBe("{...}");
+  });
+
+  it("valid record shows signer line and signed screening result next to the satellite label", () => {
+    renderResult({ valid: true, passport: signedPassport, errorMessage: null, knownKeyResult: true }, "{}");
+    expect(text("signer-line")).toBe(`Signed by: ${passport.signer_label}`);
+    expect(text("screening-label")).toBe("Potential forest loss detected after 2020");
+    expect(text("satellite-risk-label")).toBe(Satellite_Risk_Label);
+  });
+
+  it("valid + known key: signer line names the signer", () => {
+    renderResult({ valid: true, passport: signedPassport, errorMessage: null, knownKeyResult: true }, "{}");
+    expect(text("signer-line")).toBe("Signed by: Koperasi Kopi Demo Kintamani — demo key");
+  });
+  it("valid + unknown key: says name not verified and never echoes the claimed signer_label outside Technical details", () => {
+    const claimed = "Totally Trusted Cooperative";
+    const p = { ...signedPassport, signer_label: claimed } as PlotPassport;
+    renderResult({ valid: true, passport: p, errorMessage: null, knownKeyResult: false }, "{}");
+    expect(text("signer-line")).toBe(Signer_Not_Verified);
+    expect(text("signer-line")).toBe("Signed by: name not verified (key not in the known list)");
+    const main = document.getElementById("verify-result")!.cloneNode(true) as HTMLElement;
+    main.querySelector("#tech-details")!.remove();
+    expect(main.textContent).not.toContain(claimed);
+    expect(text("signer-label")).toContain("not verified");
+  });
+  it("invalid or unreadable: no signer line", () => {
+    expect(signerLine({ valid: false, passport: signedPassport, errorMessage: "x", knownKeyResult: true })).toBe("");
+    expect(signerLine({ valid: false, passport: null, errorMessage: "x", knownKeyResult: null })).toBe("");
+    expect(signerLine(null)).toBe("");
+  });
+  it("unreadable input shows no claimed data and hides technical details", async () => {
+    await submitPassport("{}");
+    expect(text("verify-status")).toBe(Status_Unreadable);
+    expect(text("signer-line")).toBe("");
+    expect(text("screening-label")).toBe("");
+    expect(text("public-key")).toBe("");
+    expect(visible("tech-details")).toBe(false);
+  });
+
+  it("shows the result and hides the import panel, and restores it on reset", () => {
+    renderResult({ valid: false, passport: null, errorMessage: PARSE_ERROR, knownKeyResult: null });
+    expect(visible("verify-result")).toBe(true);
+    expect(visible("import-panel")).toBe(false);
+    renderResult(null);
+    expect(visible("verify-result")).toBe(false);
+    expect(visible("import-panel")).toBe(true);
+  });
+
+  it("disclaimer is present in every state", async () => {
+    renderResult(null);
+    expect(text("disclaimer")).toBe(Disclaimer);
+    renderResult({ valid: true, passport, errorMessage: null, knownKeyResult: true });
+    expect(text("disclaimer")).toBe(Disclaimer);
+    renderResult({ valid: false, passport, errorMessage: "x", knownKeyResult: false });
+    expect(text("disclaimer")).toBe(Disclaimer);
+    await submitPassport("not json");
+    expect(text("disclaimer")).toBe(Disclaimer);
   });
 });

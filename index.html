@@ -2,57 +2,65 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Plot Passport</title>
-    <style>
-      body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #222; }
-      header { padding: 8px 12px; background: #2f4f3a; color: #fff; }
-      header h1 { margin: 0; font-size: 18px; }
-      #coop-label { font-size: 12px; opacity: 0.9; }
-      #crypto-fallback { font-size: 12px; background: #ffd966; color: #222; display: inline-block; padding: 1px 6px; border-radius: 3px; margin-top: 4px; }
-      #map { height: 50vh; min-height: 280px; background: #f0ede8; }
-      .controls { padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-      button { font-size: 16px; padding: 8px 12px; }
-      section { padding: 0 12px 12px; }
-      .error { color: #b00020; }
-      .hidden { display: none; }
-      body, section, #passport { box-sizing: border-box; max-width: 100%; overflow-x: hidden; }
-      /* qrcode sets inline px width/height on the canvas, so override them to scale to the viewport. */
-      #qr-canvas { display: block; max-width: 100% !important; height: auto !important; box-sizing: border-box; }
-      #passport-json { width: 100%; height: 160px; font-family: monospace; font-size: 12px; }
-    </style>
+    <link rel="stylesheet" href="/src/ui.css" />
   </head>
   <body>
-    <header>
-      <h1>Plot Passport</h1>
-      <div id="coop-label">Koperasi Kopi Demo Kintamani — demo data</div>
+    <header class="app-header">
+      <h1><a class="wordmark" href="/" aria-label="Plot Passport home" title="Plot Passport home">Plot Passport</a></h1>
+      <div id="coop-label" class="coop">Koperasi Kopi Demo Kintamani — demo data</div>
       <div id="crypto-fallback" class="hidden">Using software crypto fallback</div>
+      <a class="header-link" href="/verify.html">Verify a passport</a>
     </header>
-    <div id="map"></div>
-    <div class="controls">
-      <button id="btn-draw" disabled>Draw plot</button>
-      <button id="btn-close">Close polygon</button>
-      <button id="btn-save">Save plot</button>
-      <button id="btn-sign" class="hidden">Confirm &amp; sign</button>
-    </div>
-    <section>
-      <p id="tiles-status">Preparing offline satellite data…</p>
-      <p id="error" class="error" role="alert"></p>
-      <div id="screening" class="hidden">
-        <p id="screening-result"></p>
-        <p id="screening-time" style="font-size:0.75em;color:#666;margin:0.25em 0"></p>
-        <p id="satellite-risk-label">Satellite risk screening — pre-check only, not proof</p>
+    <main class="capture">
+      <div class="map-wrap">
+        <div id="map"></div>
+        <p id="tiles-status" class="map-overlay pending" role="status">Preparing offline satellite data…</p>
+        <p id="map-hint" class="map-overlay">Tap Draw plot, then tap the map to place boundary points</p>
       </div>
-      <div id="passport" class="hidden">
-        <p>Passport signed. Cooperative: Koperasi Kopi Demo Kintamani — demo data</p>
-        <canvas id="qr-canvas"></canvas>
-        <div id="qr-fallback" class="hidden">
-          <p>The passport JSON is too large to encode as a QR code.</p>
-          <textarea id="passport-json" readonly></textarea>
+      <div class="panel">
+        <ol id="step-indicator" class="steps" aria-label="Progress">
+          <li data-step="draw">1 Draw</li>
+          <li data-step="close">2 Close</li>
+          <li data-step="save">3 Screen</li>
+          <li data-step="sign">4 Sign</li>
+        </ol>
+        <h2 id="step-text" class="step-title"></h2>
+        <ul id="plot-facts" class="plot-facts hidden" aria-label="Plot facts">
+          <li id="plot-area"></li>
+          <li id="plot-centre"></li>
+          <li id="plot-corners"></li>
+        </ul>
+        <div id="demo-locations" class="demo-locations">
+          <span class="demo-locations-title">Demo locations</span>
+          <button id="btn-demo-loss" class="btn-text" type="button">Plot near forest loss</button>
+          <button id="btn-demo-intact" class="btn-text" type="button">Plot in intact forest</button>
         </div>
-        <button id="btn-download">Download passport (.json)</button>
+        <div class="actions">
+          <button id="btn-draw" class="btn" type="button" disabled>Draw plot</button>
+          <button id="btn-close" class="btn" type="button">Close boundary</button>
+          <button id="btn-save" class="btn" type="button">Save &amp; screen</button>
+          <button id="btn-sign" class="btn" type="button" disabled>Confirm &amp; sign</button>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+        <div id="screening" class="hidden">
+          <p id="screening-result"></p>
+          <p id="satellite-risk-label">Satellite risk screening — pre-check only, not proof</p>
+          <p id="screening-time"></p>
+        </div>
+        <div id="passport" class="hidden">
+          <h2>Passport signed</h2>
+          <p class="coop-line">Koperasi Kopi Demo Kintamani — demo data</p>
+          <div class="qr-box"><canvas id="qr-canvas"></canvas></div>
+          <div id="qr-fallback" class="hidden">
+            <p>The passport JSON is too large to encode as a QR code.</p>
+            <textarea id="passport-json" readonly></textarea>
+          </div>
+          <button id="btn-download" class="btn btn-primary" type="button">Download passport (.json)</button>
+        </div>
       </div>
-    </section>
+    </main>
     <script type="module" src="/src/index.ts"></script>
   </body>
 </html>

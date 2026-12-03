@@ -85,3 +85,24 @@ Steps:
 ## mkcert root CA removal (task 10.3)
 
 Removed from the iPhone on 3 Dec 2026 after the final test session (confirmed by the user). It was also removed after the first session the same day and re-installed for the timing run.
+
+## First load with satellite overlay (geo overlay) — iPhone, PENDING manual measurement
+Status: NOT MEASURED. These cells must be filled in by the user on the real iPhone; no numbers have been estimated.
+
+Procedure:
+1. Load the app once online over Wi-Fi and wait for "Offline satellite data ready". Close Safari fully.
+2. Turn on airplane mode and reopen the page.
+3. Tap "Plot near forest loss", then draw a farm-sized polygon.
+4. Measure the time from the tap on "Plot near forest loss" until the satellite overlay is visible.
+5. Tap Close boundary, then Save & screen. Record the "Screening time: N ms" value and when the result appeared.
+6. Record device and iOS version. Remove the mkcert root CA afterwards (mandatory).
+
+| Field | Value |
+|---|---|
+| Device / iOS version | TBD (to be measured by user) |
+| Tap "Plot near forest loss" → overlay visible | TBD (to be measured by user) |
+| Screening time (ms, as displayed) | TBD (to be measured by user) |
+| Tap Save & screen → result visible | TBD (to be measured by user) |
+| Result (pass/fail) | TBD (to be measured by user) |
+
+Desktop reference only (headless Chromium on the development Mac, NOT an iPhone, not comparable): the displayed "Screening time" for the 1.13 ha demo plots in the production build was 18 ms and 19 ms (single runs, 2 Dec 2026 session scripts `scripts/geo-shots.mjs`/`scripts/sheet-check.mjs`). Overlay render time was not measured.

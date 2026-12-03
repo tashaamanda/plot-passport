@@ -11,7 +11,7 @@
 import { fromArrayBuffer } from "geotiff";
 import bbox from "@turf/bbox";
 import booleanIntersects from "@turf/boolean-intersects";
-import { DATASETS } from "./config/datasets";
+import { DATASETS, JRC_FOREST_VALUE, HANSEN_LOSS_MIN_YEAR } from "./config/datasets";
 import { tilesReady, getTileBuffer } from "./tileManager";
 import type { GeoJSONPolygon, ScreeningResultInput } from "./signer";
 
@@ -26,7 +26,7 @@ export const UNAVAILABLE_LABEL =
 
 /** A pixel is "loss" iff forest in the JRC 2020 baseline AND Hansen loss year >= 2021. */
 export function classifyPixel(jrcVal: number, hansenVal: number): boolean {
-  return jrcVal === 1 && hansenVal >= 21;
+  return jrcVal === JRC_FOREST_VALUE && hansenVal >= HANSEN_LOSS_MIN_YEAR;
 }
 
 /** Loss fraction rounded to 4 decimals; 0 when there are no pixels. */

@@ -3,7 +3,7 @@ import { resolve } from "path";
 
 /**
  * Emits `precache-manifest.json` listing every built file (HTML, JS chunks
- * including lazily loaded geotiff decoders, CSS, SVG) so public/sw.js can
+ * including lazily loaded geotiff decoders, CSS, SVG, woff2 fonts) so public/sw.js can
  * precache the full app shell for a cold offline launch.
  */
 function precacheManifest(): Plugin {
@@ -12,7 +12,7 @@ function precacheManifest(): Plugin {
     generateBundle(_options, bundle) {
       const urls = new Set<string>(["/", "/index.html", "/verify.html"]);
       for (const fileName of Object.keys(bundle)) {
-        if (/\.(js|css|svg|html)$/.test(fileName)) urls.add(`/${fileName}`);
+        if (/\.(js|css|svg|html|woff2)$/.test(fileName)) urls.add(`/${fileName}`);
       }
       this.emitFile({
         type: "asset",
