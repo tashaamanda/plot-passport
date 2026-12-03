@@ -1,0 +1,33 @@
+// Offline check against the production build (vite preview). Usage: node evidence/design/offline-check.mjs [baseUrl]
+import { chromium } from "playwright";
+const BASE = process.argv[2] ?? "http://localhost:4173";
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+const page = await ctx.newPage();
+const failed = [], errors = [];
+page.on("requestfailed", (r) => failed.push(r.url()));
+page.on("pageerror", (e) => errors.push(e.message));
+const ready = () => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 });
+await page.goto(BASE + "/"); await ready();
+await page.evaluate(() => navigator.serviceWorker.ready);
+await page.waitForTimeout(1500);
+await page.reload(); await ready();
+const controlled = await page.evaluate(() => !!navigator.serviceWorker.controller);
+await ctx.setOffline(true);
+failed.length = 0;
+await page.reload(); await ready();
+await page.click("#btn-draw");
+const box = await page.locator("#map").boundingBox();
+const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+for (const [dx, dy] of [[-60,-50],[60,-50],[70,40],[0,70],[-70,30]]) { await page.mouse.move(cx+dx, cy+dy, {steps:5}); await page.mouse.click(cx+dx, cy+dy, {delay:60}); await page.waitForTimeout(250); }
+await page.click("#btn-close"); await page.click("#btn-save");
+await page.waitForSelector("#screening:not(.hidden)");
+const screening = await page.textContent("#screening-result");
+await page.click("#btn-sign"); await page.waitForSelector("#passport:not(.hidden)");
+const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === "loaded").map(f => f.family));
+const fam = await page.evaluate(() => getComputedStyle(document.querySelector(".app-header h1")).fontFamily);
+const v = await ctx.newPage(); v.on("requestfailed", (r) => failed.push(r.url()));
+await v.goto(BASE + "/verify.html"); await v.waitForTimeout(800);
+const vfonts = await v.evaluate(() => [...document.fonts].filter(f => f.status === "loaded").map(f => f.family));
+console.log(JSON.stringify({ controlled, screening, signed: true, fonts, fam, vfonts, failedRequestsOffline: failed, errors }, null, 2));
+await b.close();
