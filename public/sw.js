@@ -27,7 +27,7 @@
 const CACHE_NAME = "plot-passport-tiles-v3";
 
 /** App-shell cache (HTML, JS/CSS, lazy geotiff decoder chunks). */
-const SHELL_CACHE = "plot-passport-shell-v8";
+const SHELL_CACHE = "plot-passport-shell-v9";
 
 /** Emitted at build time by the precacheManifest plugin in vite.config.ts. */
 /**
