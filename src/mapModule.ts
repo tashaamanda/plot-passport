@@ -18,8 +18,6 @@ import { DEMO_LOCATIONS } from "./config/demoLocations";
 import { attachSatelliteOverlay, type SatelliteOverlay } from "./satelliteLayer";
 
 export const COOPERATIVE_LABEL = "Koperasi Kopi Demo Kintamani — demo data";
-/** Short form of the map chip, shown by CSS only under 480px; the full label stays in the header. */
-export const COOPERATIVE_LABEL_SHORT = "Demo co-op — demo data";
 export const MAP_BACKGROUND = "#f0ede8";
 export const ERR_TOO_FEW_POINTS = "A plot must have at least 3 points";
 /** Plot polygon style (presentation only). Mirrors --kombu in src/ui.css. */
@@ -166,15 +164,9 @@ export function createMapModule(): MapModule {
       const LabelControl = L.Control.extend({
         onAdd() {
           const div = L.DomUtil.create("div", "cooperative-label");
-          // Two spans toggled by a media query in src/ui.css; the full name stays available
-          // to assistive tech and on hover via aria-label/title.
-          div.setAttribute("aria-label", COOPERATIVE_LABEL);
+          // The full label is shown at every width (it wraps on narrow screens).
+          div.textContent = COOPERATIVE_LABEL;
           div.title = COOPERATIVE_LABEL;
-          const full = L.DomUtil.create("span", "coop-full", div);
-          full.textContent = COOPERATIVE_LABEL;
-          const short = L.DomUtil.create("span", "coop-short", div);
-          short.textContent = COOPERATIVE_LABEL_SHORT;
-          short.setAttribute("aria-hidden", "true");
           return div;
         },
       });
