@@ -174,7 +174,6 @@ function main(): void {
   const qrCanvas = $<HTMLCanvasElement>("qr-canvas");
   const jsonArea = $<HTMLTextAreaElement>("passport-json");
 
-  $("coop-label").textContent = COOPERATIVE_LABEL;
   $("map-coop").textContent = COOPERATIVE_LABEL;
   $("data-source").textContent = LEGEND_SOURCE_TEXT;
   satelliteLabelEl.textContent = SATELLITE_RISK_LABEL;
