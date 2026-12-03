@@ -47,6 +47,9 @@ Requirements: 1.1, 1.2
 
 Web Crypto (`crypto.subtle`) and Service Workers require a **secure context** — either HTTPS or `localhost`.
 
+### Hosting
+The built app is hosted as static files on GitHub Pages for judging (demo data only, no backend, no user data). Public tunnels from a local machine stay prohibited. GitHub Pages serves HTTPS, so the secure-context requirement holds there. The Pages build uses base `/plot-passport/` (`vite.config.ts`; override with `VITE_BASE=/` for a root-served local build).
+
 ### Local development (desktop)
 `localhost` is a secure context. The Vite dev server on `localhost` is sufficient for desktop development and testing.
 

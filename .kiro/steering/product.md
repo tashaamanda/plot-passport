@@ -4,7 +4,7 @@
 
 Plot Passport is a Phase 1 hackathon single-page application (SPA) for offline plot capture, forest-loss screening, and signed passport creation. It enables a field officer of a coffee cooperative to draw a farm plot polygon on a mobile phone — including while offline — run an automatic pre-check against public satellite forest-loss data, and produce a cryptographically signed "passport" that a buyer can verify has not been tampered with.
 
-This is a Kiroween 2026 hackathon entry (Frankenstein category, due 4 Dec 2026). The app runs locally with no paid services, no accounts, and no public deployment.
+This is a Kiroween 2026 hackathon entry (Frankenstein category, due 4 Dec 2026). The app runs with no paid services and no accounts. The built app is hosted as static files on GitHub Pages for judging (demo data only, no backend, no user data).
 
 ---
 

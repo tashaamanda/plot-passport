@@ -85,6 +85,10 @@ function readTileMeta(
 // TileManager implementation
 // ---------------------------------------------------------------------------
 
+/** Resolve a "public/..." tile path under the deployed base (e.g. /plot-passport/tiles/x.tif). */
+function tileUrl(localPath: string): string {
+  return `${import.meta.env.BASE_URL}${localPath.replace(/^public\//, "")}`;
+}
 /**
  * Load and cache both pre-clipped GeoTIFF tiles from the local bundle.
  *
@@ -98,6 +102,7 @@ function readTileMeta(
  * the error is logged and execution continues so that one failure does not
  * prevent the other tile from being cached.
  */
+
 export async function loadTiles(): Promise<void> {
   const cache = await caches.open(CACHE_NAME);
   const db = await openTileDB();
@@ -110,7 +115,7 @@ export async function loadTiles(): Promise<void> {
   await Promise.all(
     entries.map(async ({ id, localPath, version, cacheKey }) => {
       try {
-        const response = await fetch(localPath);
+        const response = await fetch(tileUrl(localPath));
         if (!response.ok) {
           console.warn(
             `[TileManager] Failed to fetch ${localPath}: HTTP ${response.status}`

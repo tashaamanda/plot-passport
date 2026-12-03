@@ -30,18 +30,23 @@ const CACHE_NAME = "plot-passport-tiles-v3";
 const SHELL_CACHE = "plot-passport-shell-v6";
 
 /** Emitted at build time by the precacheManifest plugin in vite.config.ts. */
-const MANIFEST_URL = "/precache-manifest.json";
+/**
+ * Base path of the deployment, derived from the registration scope ("/" on
+ * localhost, "/plot-passport/" on GitHub Pages). Always ends with "/".
+ */
+const BASE_PATH = new URL(self.registration.scope).pathname;
+const MANIFEST_URL = BASE_PATH + "precache-manifest.json";
 
 /** Tile specs — localPath must match the actual file locations in the bundle. */
 const TILE_SPECS = [
   {
     id: "hansen",
-    localPath: "/tiles/hansen_kintamani.tif",
+    localPath: BASE_PATH + "tiles/hansen_kintamani.tif",
     cacheKey: "hansen-kintamani-GFC-2024-v1.12",
   },
   {
     id: "jrc",
-    localPath: "/tiles/jrc_kintamani.tif",
+    localPath: BASE_PATH + "tiles/jrc_kintamani.tif",
     cacheKey: "jrc-kintamani-GFC2020-V4",
   },
 ];
@@ -213,7 +218,9 @@ self.addEventListener("fetch", (event) => {
       const cached =
         (await cache.match(request, { ignoreSearch: true })) ||
         (request.mode === "navigate" &&
-          (await cache.match(url.pathname === "/verify.html" ? "/verify.html" : "/index.html")));
+          (await cache.match(
+            url.pathname === BASE_PATH + "verify.html" ? BASE_PATH + "verify.html" : BASE_PATH + "index.html"
+          )));
       if (cached) return cached;
       return fetch(request);
     })()

@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # vitest 5 needs Node ^22.12 || ^24 || >=26 (Node 20 is not supported).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Test
+        run: npx vitest --run
+
+      # `npm run build` (tsc && vite build) uses base /plot-passport/ by default;
+      # VITE_BASE is pinned here so the Pages build can never be root-based.
+      - name: Build (base /plot-passport/)
+        run: npm run build
+        env:
+          VITE_BASE: /plot-passport/
+
+      - name: Check the build is sub-path based
+        run: |
+          grep -q 'src="/plot-passport/assets/' dist/index.html
+          grep -q '"/plot-passport/index.html"' dist/precache-manifest.json
+          test -f dist/tiles/hansen_kintamani.tif
+          test -f dist/tiles/jrc_kintamani.tif
+          test -f dist/demo/sample-passport.json
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

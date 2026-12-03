@@ -4,7 +4,7 @@
 
 Plot Passport is a single-page web application (SPA) that runs locally in a mobile browser — no server, no paid services, no accounts. A field officer of a coffee cooperative draws a farm plot polygon on a map, the app screens the polygon against two cached satellite forest-loss datasets (JRC GFC 2020 and Hansen GFW v1.12), and then produces a cryptographically signed JSON "passport" that a buyer can verify has not been tampered with. All data is fictional and labelled "Koperasi Kopi Demo Kintamani — demo data".
 
-The app is delivered as a static HTML/JS bundle served from `localhost` via a local HTTP server (e.g. `npx serve dist`). Two HTML pages are included: `index.html` (capture → screen → sign → QR) and `verify.html` (signature verification). Both pages must function with no network connection once the initial tile cache has been populated.
+The app is delivered as a static HTML/JS bundle, served from `localhost` via a local HTTP server (e.g. `npx serve dist`) during development and hosted as static files on GitHub Pages (sub-path `/plot-passport/`) for judging. Two HTML pages are included: `index.html` (capture → screen → sign → QR) and `verify.html` (signature verification). Both pages must function with no network connection once the initial tile cache has been populated.
 
 ### Technology choices
 

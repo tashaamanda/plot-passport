@@ -86,8 +86,8 @@ Steps:
 
 Removed from the iPhone on 3 Dec 2026 after the final test session (confirmed by the user). It was also removed after the first session the same day and re-installed for the timing run.
 
-## First load with satellite overlay (geo overlay) — iPhone, PENDING manual measurement
-Status: NOT MEASURED. These cells must be filled in by the user on the real iPhone; no numbers have been estimated.
+## First load with satellite overlay (geo overlay) — iPhone, not measured
+Status: NOT MEASURED. The iPhone first-load decode time (the rasters decoding with the overlay) was not measured. No iPhone figure is given here and none has been estimated. The procedure below is kept for a later measurement; the cells stay "not measured" until the user fills them in on the real iPhone.
 
 Procedure:
 1. Load the app once online over Wi-Fi and wait for "Offline satellite data ready". Close Safari fully.
@@ -99,10 +99,10 @@ Procedure:
 
 | Field | Value |
 |---|---|
-| Device / iOS version | TBD (to be measured by user) |
-| Tap "Plot near forest loss" → overlay visible | TBD (to be measured by user) |
-| Screening time (ms, as displayed) | TBD (to be measured by user) |
-| Tap Save & screen → result visible | TBD (to be measured by user) |
-| Result (pass/fail) | TBD (to be measured by user) |
+| Device / iOS version | not measured |
+| Tap "Plot near forest loss" → overlay visible | not measured |
+| Screening time (ms, as displayed) | not measured |
+| Tap Save & screen → result visible | not measured |
+| Result (pass/fail) | not measured |
 
 Desktop reference only (headless Chromium on the development Mac, NOT an iPhone, not comparable): the displayed "Screening time" for the 1.13 ha demo plots in the production build was 18 ms and 19 ms (single runs, 2 Dec 2026 session scripts `scripts/geo-shots.mjs`/`scripts/sheet-check.mjs`). Overlay render time was not measured.

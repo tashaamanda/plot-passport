@@ -265,7 +265,7 @@ function main(): void {
     navigator.serviceWorker.addEventListener("message", (event) => {
       if (event.data && event.data.type === "tiles-ready") setTilesReady();
     });
-    navigator.serviceWorker.register("/sw.js").catch((err) => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((err) => {
       console.error("Service worker registration failed", err);
     });
   }

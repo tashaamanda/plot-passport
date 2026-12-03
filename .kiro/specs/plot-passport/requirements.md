@@ -9,7 +9,7 @@ This document covers the three core capabilities of Phase 1:
 2. Phone-speed performance: the pre-check must complete in under 3 seconds on a mid-range device using downloaded data tiles.
 3. The smallest complete flow: capture → screen → sign → QR → verify, with clear label separation between file integrity, satellite risk screening, and EUDR compliance status.
 
-All plots in Phase 1 are synthetic (fictional), all cooperative data is labelled "Koperasi Kopi Demo Kintamani — demo data", and the app runs locally with no paid services, no accounts, and no public deployment.
+All plots in Phase 1 are synthetic (fictional), all cooperative data is labelled "Koperasi Kopi Demo Kintamani — demo data", and the app runs with no paid services and no accounts. The built app is hosted as static files on GitHub Pages for judging (demo data only, no backend, no user data).
 
 ---
 
