@@ -11,7 +11,7 @@ The app is delivered as a static HTML/JS bundle served from `localhost` via a lo
 | Concern | Choice | Rationale |
 |---|---|---|
 | Map rendering | [Leaflet.js](https://leafletjs.com/) + [Leaflet.draw](https://github.com/Leaflet/Leaflet.draw) | Lightweight (~39 KB gzip), no API key, solid touch support, familiar OSM-heritage |
-| Map style (offline) | Plain CSS colour `#f0ede8` background only — no base layer of any kind | No raster, no vector, no external tile source; works fully offline with zero caching |
+| Map style (offline) | Plain CSS colour `#f0ede8` background only — no base map or tile service of any kind (overlays drawn locally from the cached Hansen/JRC tiles are allowed) | No raster, no vector, no external tile source; works fully offline with zero caching |
 | Raster tile reading | [geotiff.js](https://github.com/geotiffjs/geotiff.js) v2 | Pure-JS GeoTIFF parser usable in browser and Node; reads raw pixel arrays; no server needed |
 | Offline tile storage | Cache API (Service Worker) for GeoTIFF files; IndexedDB for key-value metadata | Cache API handles large binary files naturally; IndexedDB for key material and passport records |
 | Cryptographic signing | Web Crypto API — `Ed25519` via `crypto.subtle` (primary) | Native browser API, no dependency, non-extractable private key stored in IndexedDB via `CryptoKey` serialisation |
@@ -116,7 +116,7 @@ interface MapModule {
 - Minimum 3 vertices: if fewer, display "A plot must have at least 3 points" and block save.
 - No self-intersection: checked via `turf.kinks(polygon)`; if any kinks exist, display "Plot boundary must not cross itself" and block save.
 
-**Map style:** Leaflet is initialised with no `TileLayer` and no vector base layer. A plain `#f0ede8` background CSS colour on the map container is the only visual base — no raster tiles, no vector tiles, no external tile source of any kind. All cooperative labels are injected via a Leaflet `DivOverlay` using the string "Koperasi Kopi Demo Kintamani — demo data".
+**Map style:** Leaflet is initialised with no `TileLayer` and no vector base layer. A plain `#f0ede8` background CSS colour on the map container is the only visual base — no raster tiles, no vector tiles, no external tile source of any kind. The only additions are overlays drawn locally to a canvas from the cached Hansen and JRC tiles (JRC 2020 forest, loss since 2021, dashed coverage outline) at zoom >= 14. All cooperative labels are injected via a Leaflet `DivOverlay` using the string "Koperasi Kopi Demo Kintamani — demo data".
 
 ### 2. TileManager
 
@@ -416,12 +416,12 @@ After signature verification, the Verifier checks whether `passport.public_key` 
 
 | Label constant | Exact UI text |
 |---|---|
-| `File_Integrity_Label` | "File integrity — unchanged since signed" |
+| `File_Integrity_Label` | "File integrity — unchanged since signed" (ONLY when `valid === true`); otherwise "File integrity — could not verify integrity" (invalid signature, unreadable input, or before any input) |
 | `Satellite_Risk_Label` | "Satellite risk screening — pre-check only, not proof" |
 | `EUDR_Compliance_Label` | "EUDR compliance — NOT claimed" |
-| `KnownKey_Label` | "Key provenance — known cooperative demo key" (if `knownKeyResult === true`) or "Key provenance — unknown signer" (if `knownKeyResult === false`) |
+| `KnownKey_Label` | When the signature is valid: "Key provenance — known cooperative demo key" (if `knownKeyResult === true`) or "Key provenance — unknown signer" (if `knownKeyResult === false`). When the signature is invalid: "Key provenance — not established, signature invalid". For unreadable input or before any input: "Key provenance — unknown signer". |
 
-The four labels are displayed as visually distinct, separately labelled UI elements and are never merged. The disclaimer "A valid signature confirms the file has not changed. It does not prove the land data or forest screening result are true." is rendered unconditionally below the result.
+Verify page layout (Task 19 UX pass): the result is shown above the import panel with the headline "Signature valid — file unchanged since signed", "Signature invalid — this record may have been altered", or "Couldn't read passport"; labels are grouped as "About the file" (File_Integrity_Label, KnownKey_Label) and "About the land" (Satellite_Risk_Label, EUDR_Compliance_Label), each still a separate element. For an invalid record the claimed signer, key match and screening result are not shown as trusted; raw JSON, signer label and public key sit under a collapsed "Technical details" section, labelled unverified when invalid. Unreadable input shows no claimed data. The four labels are displayed as visually distinct, separately labelled UI elements and are never merged. The disclaimer "A valid signature confirms the file has not changed. It does not prove the land data or forest screening result are true." is rendered unconditionally below the result.
 
 ### 7. CanonicalJSON
 

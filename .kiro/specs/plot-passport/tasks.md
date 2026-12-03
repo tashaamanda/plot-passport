@@ -26,7 +26,7 @@ Implement Plot Passport as a static TypeScript SPA (Vite build, `index.html` + `
   - [x] 3.1 Create `.kiro/steering/product.md`
     - Document that Plot Passport is a Phase 1 hackathon SPA for offline plot capture, forest-loss screening, and signed passport creation.
     - State the demo-data-only rule: all plots are synthetic; always label cooperative data "Koperasi Kopi Demo Kintamani — demo data"; never store real farmer names or real plot identifiers.
-    - Record the exact text of the four mandatory UI labels: `File_Integrity_Label` ("File integrity — unchanged since signed"), `Satellite_Risk_Label` ("Satellite risk screening — pre-check only, not proof"), `EUDR_Compliance_Label` ("EUDR compliance — NOT claimed"), and `KnownKey_Label` ("Key provenance — known cooperative demo key" / "Key provenance — unknown signer").
+    - Record the exact text of the four mandatory UI labels: `File_Integrity_Label` ("File integrity — unchanged since signed" only when the signature is valid; otherwise "File integrity — could not verify integrity"), `Satellite_Risk_Label` ("Satellite risk screening — pre-check only, not proof"), `EUDR_Compliance_Label` ("EUDR compliance — NOT claimed"), and `KnownKey_Label` ("Key provenance — known cooperative demo key" / "Key provenance — unknown signer").
     - State the rule: never claim EUDR compliance under any circumstances.
     - _Requirements: 1.7, 4.6, 8.2_
 
@@ -232,13 +232,13 @@ Implement Plot Passport as a static TypeScript SPA (Vite build, `index.html` + `
     - Accept a `PlotPassport` via: (a) QR camera scan using `html5-qrcode`; (b) paste into a `<textarea>`; (c) `<input type="file" accept=".json">` file upload.
     - On submission, call `verifier.verify(json)`.
     - **Always** display all four label elements as distinct, separately labelled UI elements regardless of verification outcome or error state:
-      - `File_Integrity_Label`: `"File integrity — unchanged since signed"`
+      - `File_Integrity_Label`: `"File integrity — unchanged since signed"` only when valid; otherwise `"File integrity — could not verify integrity"`
       - `Satellite_Risk_Label`: `"Satellite risk screening — pre-check only, not proof"`
       - `EUDR_Compliance_Label`: `"EUDR compliance — NOT claimed"`
       - `KnownKey_Label`: `"Key provenance — known cooperative demo key"` (if `knownKeyResult === true`) or `"Key provenance — unknown signer"` (if `knownKeyResult === false`)
     - **Always** render the disclaimer `"A valid signature confirms the file has not changed. It does not prove the land data or forest screening result are true."` unconditionally below the result, never hidden.
     - When `valid === true`: show `"Signature valid — file unchanged since signed"` with `File_Integrity_Label`.
-    - When `valid === false`: show `"Signature invalid — this record may have been altered"` with `File_Integrity_Label`.
+    - When `valid === false`: show `"Signature invalid — this record may have been altered"` with `File_Integrity_Label` ("could not verify integrity"). Unreadable input: headline `"Couldn't read passport"`.
     - Display the `signer_label` and full `public_key` from the passport alongside the result.
     - Never display text claiming or implying EUDR compliance.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 8.1, 8.2, 8.3_

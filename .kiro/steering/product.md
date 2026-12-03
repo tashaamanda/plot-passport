@@ -22,15 +22,17 @@ This label must appear on the map view, in every Plot Passport record, and in an
 
 ## Mandatory UI Labels
 
-The following four labels have exact, fixed text. Never paraphrase, shorten, or alter them.
+The following four labels have exact, fixed text. Never paraphrase, shorten, or alter them. (Approved Task 19 change: the File integrity label has two fixed texts, chosen by verification outcome as shown below; the invalid-signature key provenance text is likewise fixed.)
 
 | Label constant         | Exact display text                                                                                            |
 |------------------------|---------------------------------------------------------------------------------------------------------------|
-| `File_Integrity_Label` | File integrity — unchanged since signed                                                                       |
+| `File_Integrity_Label` | File integrity — unchanged since signed *(ONLY when the signature is valid)*                                  |
+| `File_Integrity_Label` | File integrity — could not verify integrity *(signature invalid, input unreadable, or before any input)*      |
 | `Satellite_Risk_Label` | Satellite risk screening — pre-check only, not proof                                                          |
 | `EUDR_Compliance_Label`| EUDR compliance — NOT claimed                                                                                 |
 | `KnownKey_Label`       | Key provenance — known cooperative demo key *(when the signer's public key is in the known-keys list)*        |
-| `KnownKey_Label`       | Key provenance — unknown signer *(when the signer's public key is NOT in the known-keys list)*               |
+| `KnownKey_Label`       | Key provenance — unknown signer *(when the signer's public key is NOT in the known-keys list, or the input is unreadable)* |
+| `KnownKey_Label`       | Key provenance — not established, signature invalid *(signature invalid: the claimed key is not trusted)*     |
 
 All four labels must be rendered as distinct, separately labelled UI elements on the verify page, regardless of verification outcome or error state.
 

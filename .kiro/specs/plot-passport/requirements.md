@@ -29,7 +29,7 @@ All plots in Phase 1 are synthetic (fictional), all cooperative data is labelled
 - **Evidence_Folder**: The `evidence/` directory in the repository containing the Whisp comparison table, timing log, and flow screenshots.
 - **Synthetic_Plot**: A fictional polygon in the Kintamani coffee-growing area of Bali, Indonesia, used only for testing; not associated with any real farmer or land parcel.
 - **Canonical_JSON**: The deterministic, sorted-key JSON serialisation of a Plot_Passport used as the signed payload.
-- **File_Integrity_Label**: The UI label "File integrity — unchanged since signed" shown on the verify page.
+- **File_Integrity_Label**: The UI label shown on the verify page. Its text depends on the verification outcome (approved change, Task 19 UX pass): "File integrity — unchanged since signed" ONLY when the signature is valid; otherwise "File integrity — could not verify integrity" (signature invalid, input unreadable, or before any input).
 - **Satellite_Risk_Label**: The UI label "Satellite risk screening — pre-check only, not proof" shown on the verify page and passport view.
 - **EUDR_Compliance_Label**: The UI label "EUDR compliance — NOT claimed" shown on the verify page; the app never claims EUDR compliance.
 - **Demo_Cooperative**: The fictional entity "Koperasi Kopi Demo Kintamani — demo data" used in all Plot_Passport records.
@@ -85,8 +85,8 @@ All plots in Phase 1 are synthetic (fictional), all cooperative data is labelled
 
 1. THE Verifier page SHALL accept a Plot_Passport JSON by: (a) QR code scan from camera, (b) paste into a text field, or (c) file upload (.json). THE Verifier SHALL NOT require a hosted URL or remote lookup to retrieve the passport.
 2. WHEN a Plot_Passport is submitted to the Verifier, THE Verifier SHALL recompute the Canonical_JSON from the passport fields (excluding the signature) and verify the Ed25519 signature.
-3. WHEN the signature is valid, THE Verifier SHALL display "Signature valid — file unchanged since signed" alongside the File_Integrity_Label.
-4. WHEN the signature is invalid or the JSON has been modified, THE Verifier SHALL display "Signature invalid — this record may have been altered".
+3. WHEN the signature is valid, THE Verifier SHALL display "Signature valid — file unchanged since signed" alongside the File_Integrity_Label "File integrity — unchanged since signed". WHEN the signature is invalid or the input cannot be read, THE Verifier SHALL display the File_Integrity_Label as "File integrity — could not verify integrity" and SHALL NOT display "unchanged since signed".
+4. WHEN the signature is invalid or the JSON has been modified, THE Verifier SHALL display "Signature invalid — this record may have been altered". WHEN the input cannot be parsed or is missing required fields, THE Verifier SHALL display the headline "Couldn't read passport" together with the existing error message, and SHALL display no claimed passport data. WHEN the signature is invalid, THE Verifier SHALL NOT present the claimed signer, key provenance match or screening result as trusted: key provenance is shown as "Key provenance — not established, signature invalid", and claimed values appear only under a collapsed "Technical details" section labelled unverified.
 5. THE Verifier SHALL display the sentence "A valid signature confirms the file has not changed. It does not prove the land data or forest screening result are true." on every verification result, regardless of outcome.
 6. THE Verifier SHALL display the EUDR_Compliance_Label "EUDR compliance — NOT claimed" on every verification result.
 7. THE Verifier SHALL display the Satellite_Risk_Label "Satellite risk screening — pre-check only, not proof" adjacent to any screening result shown on the verify page.
