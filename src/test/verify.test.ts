@@ -27,6 +27,8 @@ import {
   Status_Valid,
   Status_Invalid,
   Signer_Not_Verified,
+  Unknown_Key_Note,
+  loadSample,
   signerLine,
 } from "../verify";
 import { PARSE_ERROR } from "../verifier";
@@ -146,11 +148,41 @@ describe("verify page", () => {
     const p = { ...signedPassport, signer_label: claimed } as PlotPassport;
     renderResult({ valid: true, passport: p, errorMessage: null, knownKeyResult: false }, "{}");
     expect(text("signer-line")).toBe(Signer_Not_Verified);
-    expect(text("signer-line")).toBe("Signed by: name not verified (key not in the known list)");
+    expect(text("signer-line")).toBe("Signed by: not verified. This key is not in the co-op's published list.");
+    expect(text("key-note")).toBe(
+      "In this demo, each browser creates its own signing key. A real co-op publishes its officers' keys."
+    );
+    expect(text("known-key-label")).toBe(KnownKey_Label_Unknown);
     const main = document.getElementById("verify-result")!.cloneNode(true) as HTMLElement;
     main.querySelector("#tech-details")!.remove();
     expect(main.textContent).not.toContain(claimed);
     expect(text("signer-label")).toContain("not verified");
+  });
+  it("key note shows only for valid + unknown key", () => {
+    const base = { passport: signedPassport, errorMessage: null };
+    renderResult({ ...base, valid: true, knownKeyResult: true });
+    expect(text("key-note")).toBe("");
+    renderResult({ ...base, valid: false, errorMessage: "x", knownKeyResult: false });
+    expect(text("key-note")).toBe("");
+    renderResult({ valid: false, passport: null, errorMessage: "x", knownKeyResult: null });
+    expect(text("key-note")).toBe("");
+    renderResult(null);
+    expect(text("key-note")).toBe("");
+    renderResult({ ...base, valid: true, knownKeyResult: false });
+    expect(text("key-note")).toBe(Unknown_Key_Note);
+  });
+  it("sample buttons exist in the import panel", () => {
+    expect(document.querySelector("#import-panel #btn-sample")!.textContent).toBe("Try a sample passport");
+    expect(document.querySelector("#import-panel #btn-sample-tampered")!.textContent).toBe("Try a tampered passport");
+  });
+  it("loadSample reports an error when the file cannot be fetched", async () => {
+    const f = vi.fn().mockResolvedValue({ ok: false, status: 404, text: async () => "" });
+    vi.stubGlobal("fetch", f);
+    const submit = vi.fn();
+    await loadSample("demo/sample-passport.json", submit);
+    vi.unstubAllGlobals();
+    expect(submit).not.toHaveBeenCalled();
+    expect(text("scan-error")).toBe("Could not load the sample passport");
   });
   it("invalid or unreadable: no signer line", () => {
     expect(signerLine({ valid: false, passport: signedPassport, errorMessage: "x", knownKeyResult: true })).toBe("");

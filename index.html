@@ -58,6 +58,17 @@
             <textarea id="passport-json" readonly></textarea>
           </div>
           <button id="btn-download" class="btn btn-primary" type="button">Download passport (.json)</button>
+          <details id="device-details" class="disclosure">
+            <summary>Technical details</summary>
+            <dl>
+              <dt>This device's public key</dt>
+              <dd id="device-key"></dd>
+            </dl>
+            <div class="copy-row">
+              <button id="btn-copy-key" class="btn-text" type="button">Copy</button>
+              <span id="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </details>
         </div>
       </div>
     </main>

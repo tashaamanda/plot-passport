@@ -54,6 +54,38 @@ export function showPassportOutput(rendered: boolean): void {
   show($("btn-download"), true);
 }
 
+/** Show this device's PUBLIC key (the passport's public_key) in the signed card. */
+export function showDeviceKey(publicKey: string): void {
+  const el = document.getElementById("device-key");
+  if (el) el.textContent = publicKey;
+  const fb = document.getElementById("copy-feedback");
+  if (fb) fb.textContent = "";
+}
+/** Copy text to the clipboard, falling back to select-and-copy. Resolves true on success. */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the select-and-copy fallback
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand?.("copy") ?? false;
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
+}
 export type Step = "draw" | "close" | "save" | "sign" | "done";
 export const STEP_ORDER: Step[] = ["draw", "close", "save", "sign"];
 export const STEP_TEXT: Record<Step, string> = {
@@ -325,6 +357,7 @@ function main(): void {
       passport = await signer.sign(savedPolygon, screening);
       const rendered = await qrModule.tryRenderQR(passport, qrCanvas);
       showPassportOutput(rendered);
+      showDeviceKey(passport.public_key);
       if (rendered) fitQr();
       else jsonArea.value = qrModule.toJSON(passport);
       refreshStep();
@@ -337,6 +370,15 @@ function main(): void {
     }
   });
 
+  document.getElementById("btn-copy-key")?.addEventListener("click", async () => {
+    if (!passport) return;
+    const ok = await copyText(passport.public_key);
+    const fb = document.getElementById("copy-feedback");
+    if (fb) {
+      fb.textContent = ok ? "Copied" : "Copy failed";
+      setTimeout(() => { fb.textContent = ""; }, 2000);
+    }
+  });
   btnDownload.addEventListener("click", () => {
     if (passport) qrModule.downloadJSON(passport);
   });

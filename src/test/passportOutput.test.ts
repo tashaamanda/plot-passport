@@ -3,7 +3,9 @@
  * fallback note only when the QR did not render.
  */
 import { describe, it, expect, beforeEach } from "vitest";
-import { showPassportOutput } from "../index";
+import { showPassportOutput, showDeviceKey, copyText } from "../index";
+import { readFileSync } from "fs";
+import { resolve } from "path";
 
 const hidden = (id: string) => document.getElementById(id)!.classList.contains("hidden");
 
@@ -33,5 +35,30 @@ describe("showPassportOutput", () => {
     expect(hidden("btn-download")).toBe(false);
     expect(hidden("qr-fallback")).toBe(false);
     expect(hidden("qr-canvas")).toBe(true);
+  });
+});
+
+describe("device key (Technical details in the signed card)", () => {
+  beforeEach(() => {
+    const html = readFileSync(resolve(__dirname, "../../index.html"), "utf8");
+    document.body.innerHTML = html.match(/<body>([\s\S]*)<\/body>/)![1].replace(/<script[\s\S]*?<\/script>/g, "");
+  });
+  it("is a collapsed disclosure inside the signed card with unique ids", () => {
+    const d = document.querySelector("#passport #device-details") as HTMLDetailsElement;
+    expect(d).not.toBeNull();
+    expect(d.open).toBe(false);
+    for (const id of ["device-details", "device-key", "btn-copy-key", "copy-feedback"]) {
+      expect(document.querySelectorAll(`#${id}`).length).toBe(1);
+    }
+  });
+  it("shows the public key as text only", () => {
+    showDeviceKey("PUBKEY123");
+    expect(document.getElementById("device-key")!.textContent).toBe("PUBKEY123");
+  });
+  it("copyText uses the clipboard API when present", async () => {
+    let got = "";
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t: string) => { got = t; } }, configurable: true });
+    expect(await copyText("abc")).toBe(true);
+    expect(got).toBe("abc");
   });
 });

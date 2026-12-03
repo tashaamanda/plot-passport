@@ -1,0 +1,46 @@
+{
+  "cooperative": "Koperasi Kopi Demo Kintamani — demo data",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          115.199444,
+          -8.271554
+        ],
+        [
+          115.200556,
+          -8.271554
+        ],
+        [
+          115.200556,
+          -8.270446
+        ],
+        [
+          115.199444,
+          -8.270446
+        ],
+        [
+          115.199444,
+          -8.271554
+        ]
+      ]
+    ]
+  },
+  "id": "f45dcc99-1119-404a-93e6-6aa833a8a491",
+  "public_key": "1OUcbBRpCEa3Ab2rKYWW3zzI2cQRdnMjzsVtxHAmQ5c",
+  "screening_area": {
+    "loss_area_fraction": 0.1389,
+    "loss_pixel_count": 5,
+    "total_pixel_count": 36
+  },
+  "screening_datasets": {
+    "hansen": "GFC-2024-v1.12",
+    "jrc": "JRC/GFC2020/V4"
+  },
+  "screening_label": "Possible forest loss since 2020 detected — pre-check only",
+  "screening_result": "loss_detected",
+  "signer_label": "Koperasi Kopi Demo Kintamani — demo key",
+  "timestamp": "2026-12-03T10:56:26.181Z",
+  "signature": "eXM_x1fJzbtdAcl-5foGoe2aRYUg9iidPylheQ_r3rreQSzBbda87pGb6PjXYtvZN6DUqtN38UL1y4VBGSA0Cw"
+}

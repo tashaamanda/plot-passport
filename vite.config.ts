@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import { resolve } from "path";
+import { existsSync, readdirSync } from "fs";
 
 /**
  * Emits `precache-manifest.json` listing every built file (HTML, JS chunks
@@ -13,6 +14,11 @@ function precacheManifest(): Plugin {
       const urls = new Set<string>(["/", "/index.html", "/verify.html"]);
       for (const fileName of Object.keys(bundle)) {
         if (/\.(js|css|svg|html|woff2)$/.test(fileName)) urls.add(`/${fileName}`);
+      }
+      // Sample passports in public/demo are copied as-is, so they are not in the bundle.
+      const demoDir = resolve(__dirname, "public/demo");
+      if (existsSync(demoDir)) {
+        for (const f of readdirSync(demoDir)) if (f.endsWith(".json")) urls.add(`/demo/${f}`);
       }
       this.emitFile({
         type: "asset",

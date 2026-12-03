@@ -21,7 +21,14 @@ export const KnownKey_Label_Unknown = "Key provenance — unknown signer";
 /** Invalid signature: the claimed key is not trusted, so provenance is not established. */
 export const KnownKey_Label_Unverified = "Key provenance — not established, signature invalid";
 /** Valid signature, key not in the known list: the claimed signer name is not shown as fact. */
-export const Signer_Not_Verified = "Signed by: name not verified (key not in the known list)";
+export const Signer_Not_Verified = "Signed by: not verified. This key is not in the co-op's published list.";
+/** Muted explanation under the unknown-signer provenance label (valid signature + unknown key only). */
+export const Unknown_Key_Note =
+  "In this demo, each browser creates its own signing key. A real co-op publishes its officers' keys.";
+/** Sample passports served from public/demo (relative to the page, so a sub-path base still works). */
+export const SAMPLE_VALID_PATH = "demo/sample-passport.json";
+export const SAMPLE_TAMPERED_PATH = "demo/sample-passport-tampered.json";
+export const Sample_Error = "Could not load the sample passport";
 export const Disclaimer =
   "A valid signature confirms the file has not changed. It does not prove the land data or forest screening result are true.";
 export const Status_Valid = "Signature valid — file unchanged since signed";
@@ -96,6 +103,7 @@ export function renderResult(result: VerificationResult | null, rawJson = ""): v
     "known-key-label",
     valid ? (result?.knownKeyResult ? "" : "caution") : invalid ? "bad" : "neutral"
   );
+  setText("key-note", valid && result?.knownKeyResult !== true ? Unknown_Key_Note : "");
   setText("disclaimer", Disclaimer);
 
   setText("verify-status", !result ? "" : valid ? Status_Valid : unreadable ? Status_Unreadable : Status_Invalid);
@@ -156,6 +164,16 @@ export async function submitPassport(json: string): Promise<void> {
   renderResult(result, json);
 }
 
+/** Fetch a sample passport relative to the page and run it through the normal verify flow. */
+export async function loadSample(path: string, submit: (json: string) => Promise<void>): Promise<void> {
+  try {
+    const res = await fetch(new URL(path, document.baseURI).href);
+    if (!res.ok) throw new Error(String(res.status));
+    await submit(await res.text());
+  } catch {
+    setText("scan-error", Sample_Error);
+  }
+}
 export function initVerifierPage(): void {
   renderResult(null);
 
@@ -207,6 +225,14 @@ export function initVerifierPage(): void {
   });
 
   btnUpload?.addEventListener("click", () => fileInput?.click());
+  document.getElementById("btn-sample")?.addEventListener("click", () => {
+    setText("scan-error", "");
+    void loadSample(SAMPLE_VALID_PATH, submit);
+  });
+  document.getElementById("btn-sample-tampered")?.addEventListener("click", () => {
+    setText("scan-error", "");
+    void loadSample(SAMPLE_TAMPERED_PATH, submit);
+  });
 
   fileInput?.addEventListener("change", async () => {
     const file = fileInput.files?.[0];

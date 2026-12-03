@@ -736,6 +736,9 @@ textarea {
 #screening-label:empty { display: none; }
 #signer-line { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--ink-soft); }
 #signer-line:empty { display: none; }
+#key-note { margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.4; color: var(--ink-soft); }
+#key-note:empty { display: none; }
+.sample-actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-top: var(--space-1); }
 
 /* Technical details disclosure */
 .disclosure {
@@ -758,6 +761,13 @@ textarea {
 .disclosure[open] > summary { border-bottom: 1px solid var(--hairline); }
 .disclosure > :not(summary) { margin-left: var(--space-4); margin-right: var(--space-4); }
 .disclosure > dl { margin: 0 var(--space-4) var(--space-4); font-size: var(--text-xs); }
+#device-details { margin-top: var(--space-3); text-align: left; }
+#device-details dl { margin-bottom: var(--space-2); }
+#device-details dt { font-weight: 600; color: var(--ink-soft); }
+#device-details dd { margin: var(--space-1) 0 0; font-family: var(--font-mono); word-break: break-all; }
+.copy-row { display: flex; align-items: center; gap: var(--space-3); margin: 0 var(--space-4) var(--space-4); }
+.copy-row .btn-text { min-width: 56px; text-align: left; }
+#copy-feedback { font-size: var(--text-xs); color: var(--ink-soft); min-width: 56px; }
 #tech-details dt { font-weight: 600; margin-top: var(--space-3); color: var(--ink-soft); }
 #tech-details dd { margin: var(--space-1) 0 0; font-family: var(--font-mono); word-break: break-all; }
 #raw-json {
