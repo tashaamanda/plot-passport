@@ -4,9 +4,64 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Plot Passport — Verify</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #222; }
+      header { padding: 8px 12px; background: #2f4f3a; color: #fff; }
+      header h1 { margin: 0; font-size: 18px; }
+      #coop-label { font-size: 12px; opacity: 0.9; }
+      button { font-size: 16px; padding: 8px 12px; }
+      section { padding: 0 12px 12px; }
+      .error { color: #b00020; }
+      .hidden { display: none; }
+      #passport-input { width: 100%; height: 120px; font-family: monospace; font-size: 12px; box-sizing: border-box; }
+      #qr-reader { max-width: 320px; }
+      .labels { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; padding: 0; list-style: none; }
+      .labels li { border: 1px solid #ccc; border-left: 4px solid #2f4f3a; padding: 6px 8px; border-radius: 3px; }
+      #verify-status { font-weight: bold; font-size: 18px; }
+      #verify-status.valid { color: #1b5e20; }
+      #verify-status.invalid { color: #b00020; }
+      #public-key { font-family: monospace; font-size: 12px; word-break: break-all; }
+      #disclaimer { font-style: italic; }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <header>
+      <h1>Plot Passport — Verify</h1>
+      <div id="coop-label">Koperasi Kopi Demo Kintamani — demo data</div>
+    </header>
+    <section>
+      <h2>Submit a passport</h2>
+      <div>
+        <button id="btn-scan" type="button">Scan QR code</button>
+        <button id="btn-stop-scan" type="button" class="hidden">Stop scanning</button>
+        <div id="qr-reader"></div>
+        <p id="scan-error" class="error" role="alert"></p>
+      </div>
+      <div>
+        <label for="passport-input">Paste passport JSON</label>
+        <textarea id="passport-input"></textarea>
+        <button id="btn-verify" type="button">Verify</button>
+      </div>
+      <div>
+        <label for="passport-file">Or upload a .json file</label>
+        <input id="passport-file" type="file" accept=".json" />
+      </div>
+    </section>
+    <section id="verify-result">
+      <h2>Result</h2>
+      <p id="verify-status"></p>
+      <p id="verify-error" class="error" role="alert"></p>
+      <ul class="labels">
+        <li id="file-integrity-label"></li>
+        <li id="satellite-risk-label"></li>
+        <li id="eudr-compliance-label"></li>
+        <li id="known-key-label"></li>
+      </ul>
+      <p id="screening-label"></p>
+      <p>Signer: <span id="signer-label"></span></p>
+      <p>Public key: <span id="public-key"></span></p>
+      <p id="disclaimer"></p>
+    </section>
     <script type="module" src="/src/verify.ts"></script>
   </body>
 </html>

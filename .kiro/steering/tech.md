@@ -1,33 +1,72 @@
 # Plot Passport — Tech Stack Steering
 
-## Stack
+This document is a standing instruction for any AI agent working on this codebase. Follow these rules as hard constraints, not suggestions.
 
-| Layer | Library / Tool |
-|---|---|
-| Build | Vite + TypeScript (SPA, no SSR) |
-| Map | Leaflet + Leaflet.draw |
-| Raster | geotiff.js v2 |
-| Geometry | Turf.js — `kinks`, `booleanIntersects`, `bbox` |
-| Crypto | Web Crypto API + `@noble/ed25519`, abstracted behind a `CryptoAdapter` with runtime capability detection |
-| QR encode | `qrcode` |
-| QR decode | `html5-qrcode` |
-| Testing | Vitest + fast-check |
+---
 
-### Map Background Rule
+## Full Stack
 
-The map uses a **plain `#f0ede8` background only**. There is no tile base layer of any kind — no OpenStreetMap, no satellite imagery, no external tile server. This is intentional and must not be changed.
+| Layer | Library / Tool | Notes |
+|---|---|---|
+| Build | Vite + TypeScript | SPA, no SSR. Two entry points: `index.html` and `verify.html`. |
+| Map | Leaflet + Leaflet.draw | **No base layer of any kind.** Plain `#f0ede8` background only — see Map Background Rule below. |
+| Raster | geotiff.js **v2** | Used to parse Hansen and JRC GeoTIFF tiles via `fromArrayBuffer` and `readRasters`. |
+| Geometry | Turf.js | Only the three functions imported from the project: `kinks`, `booleanIntersects`, `bbox`. Do not add other Turf modules without explicit instruction. |
+| Crypto | Web Crypto API / `@noble/ed25519` | Abstracted behind a `CryptoAdapter` interface. `detectCryptoBackend()` tries `crypto.subtle.generateKey({ name: "Ed25519" }, ...)` first; falls back to `@noble/ed25519` if the browser does not support the Ed25519 curve in `SubtleCrypto`. The active backend is exposed so the UI can display a "Using software crypto fallback" indicator when the noble path is active. |
+| QR encode | `qrcode` | Renders to a `<canvas>` element at error-correction level L. |
+| QR decode | `html5-qrcode` | Used in `verify.html` for camera-based passport scanning. |
+| Testing | Vitest + fast-check | Unit tests and property-based tests. Test environment: `happy-dom`. |
+
+---
+
+## Map Background Rule
+
+The map background is a **plain `#f0ede8` CSS colour**. There is no `TileLayer`, no raster base layer, no OpenStreetMap tiles, no satellite imagery, and no external tile server of any kind. This is deliberate — it eliminates any dependency on tile-service accounts, usage policies, or caching.
+
+**Do not add a base layer.** This rule must not be overridden by any refactor or "improvement".
+
+---
 
 ## Offline Rule
 
-The app must function with **no network connection** once tiles are cached. No external API calls are permitted during screening. All raster data must be bundled or pre-cached locally before field use.
+**The app must function with no network connection once tiles are cached.**
+
+- All raster data (Hansen and JRC tiles) is downloaded once over Wi-Fi and stored in the browser Cache API.
+- No external API calls are permitted during screening. The `ForestScreener` reads only from cached tile buffers.
+- The Service Worker intercepts tile requests and serves them from cache; it must not fall through to the network for tile fetches.
+- If tiles are not cached, the app shows "Forest screening unavailable — please connect to Wi-Fi to download data" and blocks screening — it does not attempt a live fetch.
+
+Requirements: 1.1, 1.2
+
+---
 
 ## Secure-Context Rule
 
-Web Crypto and Service Workers require a secure context (HTTPS or `localhost`).
+Web Crypto (`crypto.subtle`) and Service Workers require a **secure context** — either HTTPS or `localhost`.
 
-- Local development: `localhost` is fine.
-- iPhone / on-device testing: use **mkcert** to create a local HTTPS certificate. Do not use public tunnels such as ngrok or Cloudflare Tunnel — they expose the local server to the internet and are not permitted.
+### Local development (desktop)
+`localhost` is a secure context. The Vite dev server on `localhost` is sufficient for desktop development and testing.
+
+### On-device testing (iPhone Safari)
+iPhone testing requires a valid HTTPS certificate served from the local network. The mandated approach is **mkcert**:
+
+1. `brew install mkcert nss` — install mkcert on the development machine.
+2. `mkcert -install` — create and trust the local CA on the development machine.
+3. `mkcert <LAN_IP>` — generate a certificate for the machine's LAN IP address (e.g. `192.168.1.42`).
+4. Build the app (`npx vite build`) and serve `dist/` with the generated certificate.
+5. Install the mkcert root CA on the iPhone: AirDrop `rootCA.pem` from the directory reported by `mkcert -CAROOT`, then trust it via **Settings → General → About → Certificate Trust Settings**.
+6. After testing, remove the root CA from the iPhone: **Settings → General → VPN & Device Management → select certificate → Remove Certificate**. This step is mandatory.
+
+**Public tunnels are not permitted.** Do not use ngrok, Cloudflare Tunnel, or any other service that exposes the local server to the internet. These are explicitly prohibited regardless of convenience.
+
+Requirements: 1.1, 1.2, 2.6
+
+---
 
 ## Requirements Coverage
 
-Requirements: 1.1, 1.2, 2.6
+| Requirement | Rule covered |
+|---|---|
+| 1.1 | Offline rule — tiles cached before field use; no external API during screening |
+| 1.2 | Offline rule — no network connection required once tiles are cached |
+| 2.6 | Secure-context rule — mkcert local HTTPS for iPhone; no public tunnels |

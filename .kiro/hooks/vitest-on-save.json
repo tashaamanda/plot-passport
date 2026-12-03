@@ -4,6 +4,7 @@
     {
       "name": "Run Vitest on src save",
       "trigger": "PostFileSave",
+      "description": "Runs the Vitest test suite whenever a file under src/ is saved",
       "matcher": "src/",
       "action": {
         "type": "command",

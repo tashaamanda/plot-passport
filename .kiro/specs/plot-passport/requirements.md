@@ -63,7 +63,7 @@ All plots in Phase 1 are synthetic (fictional), all cooperative data is labelled
 3. THE App SHALL display the screening result as one of two states: "No recent forest loss detected" or "Potential forest loss detected after 2020".
 4. THE App SHALL display the label "Satellite risk screening — pre-check only, not proof" adjacent to every screening result, in every view where the result appears.
 5. IF either the Hansen_Tile or the JRC_Tile for the Plot's area is not cached, THEN THE App SHALL display "Forest screening unavailable — please connect to Wi-Fi to download data" and SHALL NOT display a screening result.
-6. THE Forest_Screener SHALL use only the JRC Global Forest Cover 2020 dataset (version: JRC/GFC2020/V1) and the newest available version of the Hansen Global Forest Watch tree-cover-loss dataset (year-of-loss band) at the time the tiles are downloaded. THE App SHALL NOT call any external API during screening. The exact version of each dataset used SHALL be recorded in the Plot_Passport Canonical_JSON under the field "screening_datasets" and SHALL also be recorded in the Evidence_Folder timing log and whisp-comparison table.
+6. THE Forest_Screener SHALL use only the JRC Global Forest Cover 2020 dataset (version: JRC/GFC2020/V4) and the newest available version of the Hansen Global Forest Watch tree-cover-loss dataset (year-of-loss band) at the time the tiles are downloaded. THE App SHALL NOT call any external API during screening. The exact version of each dataset used SHALL be recorded in the Plot_Passport Canonical_JSON under the field "screening_datasets" and SHALL also be recorded in the Evidence_Folder timing log and whisp-comparison table.
 
 ### Requirement 3: Signed Plot Passport Creation
 

@@ -1,5 +1,22 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "4.2 Write property tests for CanonicalJSON (Property 5)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795708612733
+    },
+    "9.2 Write property tests for ForestScreener (Property 6)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796226469482
+    },
+    "16.3 Write property tests for Verifier (Properties 1, 8)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796280558880
+    },
+    "17.2 Write property tests for polygon validation (Property 4)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796284203387
+    }
+  },
   "executionHistory": {
     "1. Scaffold project structure and configuration": [
       {
@@ -47,6 +64,573 @@
         "executionId": "8bf4cb2c-c6ee-4adc-b482-4e540d5184b5",
         "chatSessionId": "sess_54b2a1a6-6eae-4c7a-b35b-4f5d7c93bee4",
         "timestamp": 1795704688203
+      }
+    ],
+    "3.2 Create `.kiro/steering/tech.md`": [
+      {
+        "executionId": "1887997d-39ce-4ee9-bcc9-dda72a3fdd2c",
+        "chatSessionId": "sess_d1342dec-12cd-487c-8464-990286d2a9fc",
+        "timestamp": 1795706987065
+      },
+      {
+        "executionId": "1887997d-39ce-4ee9-bcc9-dda72a3fdd2c",
+        "chatSessionId": "sess_d1342dec-12cd-487c-8464-990286d2a9fc",
+        "timestamp": 1795707058440
+      }
+    ],
+    "3.3 Create `.kiro/steering/data-rules.md`": [
+      {
+        "executionId": "b1e5ce13-6e64-42e5-8245-9efc87786b77",
+        "chatSessionId": "sess_3b4d6520-80fd-4caf-b68d-d33651d87432",
+        "timestamp": 1795707228651
+      },
+      {
+        "executionId": "b1e5ce13-6e64-42e5-8245-9efc87786b77",
+        "chatSessionId": "sess_3b4d6520-80fd-4caf-b68d-d33651d87432",
+        "timestamp": 1795707370813
+      }
+    ],
+    "3.4 Create `.kiro/hooks/vitest-on-save.json`": [
+      {
+        "executionId": "a4abcfbe-d827-4a50-9d25-860d2bf6a3e5",
+        "chatSessionId": "sess_203c9417-c8de-47c6-a853-edfed2cc6afd",
+        "timestamp": 1795707399373
+      },
+      {
+        "executionId": "a4abcfbe-d827-4a50-9d25-860d2bf6a3e5",
+        "chatSessionId": "sess_203c9417-c8de-47c6-a853-edfed2cc6afd",
+        "timestamp": 1795707593986
+      }
+    ],
+    "4. Implement CanonicalJSON module": [
+      {
+        "executionId": "3082bdbc-ec2c-4d10-8997-c270cb02d8a8",
+        "chatSessionId": "sess_d70531b9-824e-491b-90e0-7c4353c7cc66",
+        "timestamp": 1795707636681
+      },
+      {
+        "executionId": "3082bdbc-ec2c-4d10-8997-c270cb02d8a8",
+        "chatSessionId": "sess_d70531b9-824e-491b-90e0-7c4353c7cc66",
+        "timestamp": 1795708539011
+      }
+    ],
+    "4.2 Write property tests for CanonicalJSON (Property 5)": [
+      {
+        "executionId": "1a0d5de1-e836-4ed7-a306-c8c15b1d0319",
+        "chatSessionId": "sess_f0ab8bda-6524-473f-8132-366ec5857344",
+        "timestamp": 1795708570905
+      },
+      {
+        "executionId": "1a0d5de1-e836-4ed7-a306-c8c15b1d0319",
+        "chatSessionId": "sess_f0ab8bda-6524-473f-8132-366ec5857344",
+        "timestamp": 1795708623936
+      }
+    ],
+    "5. Implement CryptoAdapter and Signer": [
+      {
+        "executionId": "2014061d-7f80-4ede-9ac3-054780e2447c",
+        "chatSessionId": "sess_af2c5d52-68bf-47b8-86a4-23a905d4045c",
+        "timestamp": 1795708685499
+      },
+      {
+        "executionId": "2014061d-7f80-4ede-9ac3-054780e2447c",
+        "chatSessionId": "sess_af2c5d52-68bf-47b8-86a4-23a905d4045c",
+        "timestamp": 1795721228842
+      }
+    ],
+    "5.1 Create `src/crypto/adapter.ts` implementing the `CryptoAdapter` interface": [
+      {
+        "executionId": "5178ed8e-5201-4174-8b9b-ee7a8fbfa694",
+        "chatSessionId": "sess_79cc8dc4-6ee2-4577-825b-8fd54d717aaf",
+        "timestamp": 1795721467352
+      },
+      {
+        "executionId": "5178ed8e-5201-4174-8b9b-ee7a8fbfa694",
+        "chatSessionId": "sess_79cc8dc4-6ee2-4577-825b-8fd54d717aaf",
+        "timestamp": 1795721537213
+      }
+    ],
+    "5.2 Create `src/signer.ts` implementing the `Signer` interface": [
+      {
+        "executionId": "bc6d7422-451e-4e16-ad53-6427f2825c84",
+        "chatSessionId": "sess_1b778da8-89a1-4d16-84ff-b957d30258a4",
+        "timestamp": 1795721568709
+      },
+      {
+        "executionId": "bc6d7422-451e-4e16-ad53-6427f2825c84",
+        "chatSessionId": "sess_1b778da8-89a1-4d16-84ff-b957d30258a4",
+        "timestamp": 1795722735963
+      }
+    ],
+    "5.3 Write property tests for Signer (Properties 2, 3, 7)": [
+      {
+        "executionId": "6cea0e86-939c-44c3-bb52-bb46c1e49f09",
+        "chatSessionId": "sess_91ef4d64-76a7-45f2-8a49-d68a3cb0d637",
+        "timestamp": 1795722830950
+      },
+      {
+        "executionId": "6cea0e86-939c-44c3-bb52-bb46c1e49f09",
+        "chatSessionId": "sess_91ef4d64-76a7-45f2-8a49-d68a3cb0d637",
+        "timestamp": 1795723026917
+      }
+    ],
+    "6. Checkpoint — core crypto passes tests": [
+      {
+        "executionId": "ea9f337d-2779-4b01-845a-b717727d9d58",
+        "chatSessionId": "sess_255adad7-9bea-42df-a729-d66d5e48f3ee",
+        "timestamp": 1795723117682
+      },
+      {
+        "executionId": "ea9f337d-2779-4b01-845a-b717727d9d58",
+        "chatSessionId": "sess_255adad7-9bea-42df-a729-d66d5e48f3ee",
+        "timestamp": 1795723321041
+      }
+    ],
+    "7.1 Create `src/tileManager.ts` implementing the `TileManager` interface": [
+      {
+        "executionId": "21ec887b-8edd-4ae2-80e3-34717a536145",
+        "chatSessionId": "sess_b32d55ee-3b46-4081-8451-92a49c864759",
+        "timestamp": 1795723342145
+      },
+      {
+        "executionId": "acb4eeac-4b02-4d3c-9dda-d852bbf31c76",
+        "chatSessionId": "sess_34edd89b-a043-4082-85aa-f9d26d47e7b2",
+        "timestamp": 1796207525085
+      },
+      {
+        "executionId": "d8bddfb3-7bd6-4f19-a033-b0a54efe31de",
+        "chatSessionId": "sess_b32d55ee-3b46-4081-8451-92a49c864759",
+        "timestamp": 1796207622492
+      }
+    ],
+    "7.2 Create `public/sw.js` Service Worker": [
+      {
+        "executionId": "21ec887b-8edd-4ae2-80e3-34717a536145",
+        "chatSessionId": "sess_b32d55ee-3b46-4081-8451-92a49c864759",
+        "timestamp": 1795723347065
+      },
+      {
+        "executionId": "acb4eeac-4b02-4d3c-9dda-d852bbf31c76",
+        "chatSessionId": "sess_34edd89b-a043-4082-85aa-f9d26d47e7b2",
+        "timestamp": 1796207525172
+      },
+      {
+        "executionId": "acb4eeac-4b02-4d3c-9dda-d852bbf31c76",
+        "chatSessionId": "sess_34edd89b-a043-4082-85aa-f9d26d47e7b2",
+        "timestamp": 1796207573223
+      }
+    ],
+    "7. Implement TileManager and Service Worker": [
+      {
+        "executionId": "d8bddfb3-7bd6-4f19-a033-b0a54efe31de",
+        "chatSessionId": "sess_b32d55ee-3b46-4081-8451-92a49c864759",
+        "timestamp": 1796207622557
+      }
+    ],
+    "8.1 Resolve the exact JRC GFC2020 V4 download URL": [
+      {
+        "executionId": "012b1287-20ed-4f80-abdb-192dba45b5a1",
+        "chatSessionId": "sess_f9048fda-06f8-4e0b-a6b8-f5282f03a098",
+        "timestamp": 1796208356398
+      },
+      {
+        "executionId": "012b1287-20ed-4f80-abdb-192dba45b5a1",
+        "chatSessionId": "sess_f9048fda-06f8-4e0b-a6b8-f5282f03a098",
+        "timestamp": 1796208568462
+      }
+    ],
+    "8.2 Install GDAL and clip both tiles": [
+      {
+        "executionId": "012b1287-20ed-4f80-abdb-192dba45b5a1",
+        "chatSessionId": "sess_f9048fda-06f8-4e0b-a6b8-f5282f03a098",
+        "timestamp": 1796208579549
+      },
+      {
+        "executionId": "c2350ec0-b331-487c-a093-f61768e59499",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796217840456
+      },
+      {
+        "executionId": "e1e53053-3936-4f6f-a594-d8549d8b037e",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796225516327
+      }
+    ],
+    "8.3 Commit the clipped tiles": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226193037
+      },
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226339728
+      }
+    ],
+    "8. Resolve JRC URL and clip raster tiles": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226339911
+      }
+    ],
+    "9.1 Create `src/forestScreener.ts` implementing the `ForestScreener` interface": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226340363
+      },
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226422314
+      }
+    ],
+    "9.2 Write property tests for ForestScreener (Property 6)": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226422485
+      },
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226482723
+      }
+    ],
+    "9. Implement ForestScreener": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226483362
+      }
+    ],
+    "10.1 Set up iPhone Safari testing via mkcert local HTTPS": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226483697
+      },
+      {
+        "executionId": "f83b1ca3-5603-42bb-a0aa-9de18d296df0",
+        "chatSessionId": "sess_6bfc7727-83fb-4273-a4e3-e4aabf239b5a",
+        "timestamp": 1796274120281
+      },
+      {
+        "executionId": "949baac1-7663-4c4b-93a0-f33cb6e5ebad",
+        "chatSessionId": "sess_03529109-b4d4-423e-8422-6cc553f60805",
+        "timestamp": 1796274236977
+      },
+      {
+        "executionId": "667f0269-37b9-41d2-9a8e-705334b28f61",
+        "chatSessionId": "sess_03529109-b4d4-423e-8422-6cc553f60805",
+        "timestamp": 1796276476592
+      }
+    ],
+    "11.1 Generate 20 synthetic Kintamani plot geometries": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796226880222
+      },
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796227042876
+      }
+    ],
+    "11.2 Run the App screener on all 20 plots and record results": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796227043354
+      },
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796227117914
+      }
+    ],
+    "11.3 Run Whisp on all 20 plots and compare results": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796227118416
+      },
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796227193287
+      }
+    ],
+    "11. Collect Whisp validation evidence (whisp-comparison.md)": [
+      {
+        "executionId": "0df47929-a59a-4c6e-a829-9b24599295e8",
+        "chatSessionId": "sess_d2600d08-805e-4aad-a2a1-28b42e8fb779",
+        "timestamp": 1796227193386
+      }
+    ],
+    "10.2 Run pre-check timing measurements and record results": [
+      {
+        "executionId": "f83b1ca3-5603-42bb-a0aa-9de18d296df0",
+        "chatSessionId": "sess_6bfc7727-83fb-4273-a4e3-e4aabf239b5a",
+        "timestamp": 1796274120361
+      },
+      {
+        "executionId": "949baac1-7663-4c4b-93a0-f33cb6e5ebad",
+        "chatSessionId": "sess_03529109-b4d4-423e-8422-6cc553f60805",
+        "timestamp": 1796274236941
+      },
+      {
+        "executionId": "c5f6622e-53f3-487f-a4c8-5de51b6cd656",
+        "chatSessionId": "sess_95e5ff3f-da56-4af7-bb2c-57aac9faf5fd",
+        "timestamp": 1796276545403
+      },
+      {
+        "executionId": "a4ccfa78-eaf0-40ee-ba6f-cf84b25c28a7",
+        "chatSessionId": "sess_a67f13e4-7cd7-4adc-ab99-da55289858a0",
+        "timestamp": 1796276654578
+      },
+      {
+        "executionId": "b10ad1b8-e55c-4f23-ac6e-f60d09efe467",
+        "chatSessionId": "sess_95e5ff3f-da56-4af7-bb2c-57aac9faf5fd",
+        "timestamp": 1796277094789
+      },
+      {
+        "executionId": "e19e72bc-b699-45ae-ab5b-f91fe46a034c",
+        "chatSessionId": "sess_95e5ff3f-da56-4af7-bb2c-57aac9faf5fd",
+        "timestamp": 1796279163571
+      }
+    ],
+    "14.1 Create `src/mapModule.ts` implementing the `MapModule` interface": [
+      {
+        "executionId": "a4ccfa78-eaf0-40ee-ba6f-cf84b25c28a7",
+        "chatSessionId": "sess_a67f13e4-7cd7-4adc-ab99-da55289858a0",
+        "timestamp": 1796276654616
+      },
+      {
+        "executionId": "a4ccfa78-eaf0-40ee-ba6f-cf84b25c28a7",
+        "chatSessionId": "sess_a67f13e4-7cd7-4adc-ab99-da55289858a0",
+        "timestamp": 1796276878201
+      }
+    ],
+    "14.2 Create `index.html` and `src/index.ts` (main UI controller)": [
+      {
+        "executionId": "a4ccfa78-eaf0-40ee-ba6f-cf84b25c28a7",
+        "chatSessionId": "sess_a67f13e4-7cd7-4adc-ab99-da55289858a0",
+        "timestamp": 1796276878715
+      },
+      {
+        "executionId": "a4ccfa78-eaf0-40ee-ba6f-cf84b25c28a7",
+        "chatSessionId": "sess_a67f13e4-7cd7-4adc-ab99-da55289858a0",
+        "timestamp": 1796276974935
+      }
+    ],
+    "14. Wire `index.html` UI": [
+      {
+        "executionId": "a4ccfa78-eaf0-40ee-ba6f-cf84b25c28a7",
+        "chatSessionId": "sess_a67f13e4-7cd7-4adc-ab99-da55289858a0",
+        "timestamp": 1796276975013
+      }
+    ],
+    "10.3 Remove mkcert root certificate from the iPhone after testing": [
+      {
+        "executionId": "0ab65c22-b296-495e-99a0-9df8d1b20728",
+        "chatSessionId": "sess_95e5ff3f-da56-4af7-bb2c-57aac9faf5fd",
+        "timestamp": 1796279225884
+      },
+      {
+        "executionId": "0ab65c22-b296-495e-99a0-9df8d1b20728",
+        "chatSessionId": "sess_95e5ff3f-da56-4af7-bb2c-57aac9faf5fd",
+        "timestamp": 1796279301371
+      }
+    ],
+    "4.1 Create `src/canonicalJSON.ts` implementing `canonicalise(obj: unknown): string`": [
+      {
+        "executionId": "0ab65c22-b296-495e-99a0-9df8d1b20728",
+        "chatSessionId": "sess_95e5ff3f-da56-4af7-bb2c-57aac9faf5fd",
+        "timestamp": 1796279226385
+      },
+      {
+        "executionId": "0ab65c22-b296-495e-99a0-9df8d1b20728",
+        "chatSessionId": "sess_95e5ff3f-da56-4af7-bb2c-57aac9faf5fd",
+        "timestamp": 1796279301911
+      }
+    ],
+    "10. Collect phone-speed evidence (timing-log.md)": [
+      {
+        "executionId": "0ab65c22-b296-495e-99a0-9df8d1b20728",
+        "chatSessionId": "sess_95e5ff3f-da56-4af7-bb2c-57aac9faf5fd",
+        "timestamp": 1796279301404
+      }
+    ],
+    "12. Checkpoint — forest screener validated; stop and report results before building UI": [
+      {
+        "executionId": "ecd5b1c2-4c1c-4878-89d8-9721625a471d",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796279429935
+      },
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796279662639
+      }
+    ],
+    "13.1 Create `src/qrModule.ts` implementing the `QRModule` interface": [
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796279668772
+      },
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796279718203
+      }
+    ],
+    "13. Implement QRModule": [
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796279718240
+      }
+    ],
+    "15. Checkpoint — full capture → screen → sign → QR flow works": [
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796279726436
+      },
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796280293345
+      },
+      {
+        "executionId": "d18e4c4f-29e8-4768-8546-64fdd277950a",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796281381660
+      },
+      {
+        "executionId": "d18e4c4f-29e8-4768-8546-64fdd277950a",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796282049069
+      }
+    ],
+    "16.1 Create `src/verifier.ts` implementing the `Verifier` interface": [
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796280299061
+      },
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796280378031
+      }
+    ],
+    "16.2 Create `verify.html` and `src/verify.ts` (verifier UI controller)": [
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796280383878
+      },
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796280485979
+      }
+    ],
+    "16.3 Write property tests for Verifier (Properties 1, 8)": [
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796280492025
+      },
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796280652019
+      }
+    ],
+    "16. Implement Verifier and wire `verify.html` UI": [
+      {
+        "executionId": "f77dd723-1535-447e-afc6-0d2d438126f0",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796280652072
+      }
+    ],
+    "16A. Fix offline app-shell caching and misleading screening error": [
+      {
+        "executionId": "d18e4c4f-29e8-4768-8546-64fdd277950a",
+        "chatSessionId": "sess_5a76c199-6c5f-4eaa-a292-48e77314ac19",
+        "timestamp": 1796282055054
+      },
+      {
+        "executionId": "177b26dc-51e8-448a-be98-70fe8a9582b3",
+        "chatSessionId": "sess_dc224356-970a-4ddd-8ed9-72e68f00a03d",
+        "timestamp": 1796282115568
+      },
+      {
+        "executionId": "f0afdcb3-f24c-4009-9d42-6559cbcf463c",
+        "chatSessionId": "sess_dc224356-970a-4ddd-8ed9-72e68f00a03d",
+        "timestamp": 1796283587098
+      }
+    ],
+    "17.1 Write end-to-end integration test (Requirements 7.1–7.3)": [
+      {
+        "executionId": "e0eb110d-d9de-4c61-9a77-619343124fe4",
+        "chatSessionId": "sess_c52c9754-92ee-4585-93b9-55762ba87068",
+        "timestamp": 1796283630430
+      },
+      {
+        "executionId": "e0eb110d-d9de-4c61-9a77-619343124fe4",
+        "chatSessionId": "sess_c52c9754-92ee-4585-93b9-55762ba87068",
+        "timestamp": 1796284160224
+      }
+    ],
+    "17.2 Write property tests for polygon validation (Property 4)": [
+      {
+        "executionId": "e0eb110d-d9de-4c61-9a77-619343124fe4",
+        "chatSessionId": "sess_c52c9754-92ee-4585-93b9-55762ba87068",
+        "timestamp": 1796284165747
+      },
+      {
+        "executionId": "e0eb110d-d9de-4c61-9a77-619343124fe4",
+        "chatSessionId": "sess_c52c9754-92ee-4585-93b9-55762ba87068",
+        "timestamp": 1796284217459
+      }
+    ],
+    "17. Write end-to-end smoke test and polygon validation property tests": [
+      {
+        "executionId": "e0eb110d-d9de-4c61-9a77-619343124fe4",
+        "chatSessionId": "sess_c52c9754-92ee-4585-93b9-55762ba87068",
+        "timestamp": 1796284217508
+      }
+    ],
+    "18. Checkpoint — all tests pass end to end": [
+      {
+        "executionId": "e45657ed-b094-4382-a66a-44d747c698c4",
+        "chatSessionId": "sess_d6434797-6598-4475-b36d-3755d4ff05e1",
+        "timestamp": 1796284268358
+      },
+      {
+        "executionId": "e45657ed-b094-4382-a66a-44d747c698c4",
+        "chatSessionId": "sess_d6434797-6598-4475-b36d-3755d4ff05e1",
+        "timestamp": 1796285022479
+      }
+    ],
+    "19. Final checkpoint — complete and ready for submission": [
+      {
+        "executionId": "6074f3f5-33b9-40a1-bf51-2bac456e37e3",
+        "chatSessionId": "sess_adc914e8-d757-4952-8719-046d73d13879",
+        "timestamp": 1796285048940
+      },
+      {
+        "executionId": "d8e71dea-3ffe-45ac-855b-5d1944fd30b0",
+        "chatSessionId": "sess_adc914e8-d757-4952-8719-046d73d13879",
+        "timestamp": 1796285325777
       }
     ]
   }

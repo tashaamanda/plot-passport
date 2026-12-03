@@ -1,0 +1,270 @@
+{
+  "name": "Koperasi Kopi Demo Kintamani — demo data",
+  "generated_by": "scripts/run-screener-on-plots.test.ts (real ForestScreener, tiles read from disk)",
+  "datasets": {
+    "hansen": "GFC-2024-v1.12",
+    "jrc": "JRC/GFC2020/V4"
+  },
+  "results": [
+    {
+      "plot_id": "plot-001",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 16,
+      "durationMs": 10.96,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-002",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.5,
+      "loss_pixel_count": 8,
+      "total_pixel_count": 16,
+      "durationMs": 2.64,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-003",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.5625,
+      "loss_pixel_count": 9,
+      "total_pixel_count": 16,
+      "durationMs": 1.66,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-004",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.5,
+      "loss_pixel_count": 8,
+      "total_pixel_count": 16,
+      "durationMs": 2.08,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-005",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.6111,
+      "loss_pixel_count": 22,
+      "total_pixel_count": 36,
+      "durationMs": 1.62,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-006",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 25,
+      "durationMs": 1.15,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-007",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.52,
+      "loss_pixel_count": 13,
+      "total_pixel_count": 25,
+      "durationMs": 1.07,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-008",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 36,
+      "durationMs": 1.16,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-009",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 36,
+      "durationMs": 1.25,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-010",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 25,
+      "durationMs": 1.23,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-011",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.5,
+      "loss_pixel_count": 8,
+      "total_pixel_count": 16,
+      "durationMs": 0.96,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-012",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 36,
+      "durationMs": 1.38,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-013",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 16,
+      "durationMs": 1.07,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-014",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 36,
+      "durationMs": 1.26,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-015",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.625,
+      "loss_pixel_count": 10,
+      "total_pixel_count": 16,
+      "durationMs": 0.77,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-016",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.625,
+      "loss_pixel_count": 10,
+      "total_pixel_count": 16,
+      "durationMs": 0.75,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-017",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.5,
+      "loss_pixel_count": 8,
+      "total_pixel_count": 16,
+      "durationMs": 0.79,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-018",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 36,
+      "durationMs": 1.26,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-019",
+      "status": "loss_detected",
+      "label": "Possible forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0.5,
+      "loss_pixel_count": 8,
+      "total_pixel_count": 16,
+      "durationMs": 0.9,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    },
+    {
+      "plot_id": "plot-020",
+      "status": "no_loss",
+      "label": "No forest loss since 2020 detected — pre-check only",
+      "loss_area_fraction": 0,
+      "loss_pixel_count": 0,
+      "total_pixel_count": 16,
+      "durationMs": 0.82,
+      "datasets": {
+        "hansen": "GFC-2024-v1.12",
+        "jrc": "JRC/GFC2020/V4"
+      }
+    }
+  ]
+}

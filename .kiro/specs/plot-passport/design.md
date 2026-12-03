@@ -2,7 +2,7 @@
 
 ## Overview
 
-Plot Passport is a single-page web application (SPA) that runs locally in a mobile browser — no server, no paid services, no accounts. A field officer of a coffee cooperative draws a farm plot polygon on a map, the app screens the polygon against two cached satellite forest-loss datasets (JRC GFC 2020 and Hansen GFW v1.13), and then produces a cryptographically signed JSON "passport" that a buyer can verify has not been tampered with. All data is fictional and labelled "Koperasi Kopi Demo Kintamani — demo data".
+Plot Passport is a single-page web application (SPA) that runs locally in a mobile browser — no server, no paid services, no accounts. A field officer of a coffee cooperative draws a farm plot polygon on a map, the app screens the polygon against two cached satellite forest-loss datasets (JRC GFC 2020 and Hansen GFW v1.12), and then produces a cryptographically signed JSON "passport" that a buyer can verify has not been tampered with. All data is fictional and labelled "Koperasi Kopi Demo Kintamani — demo data".
 
 The app is delivered as a static HTML/JS bundle served from `localhost` via a local HTTP server (e.g. `npx serve dist`). Two HTML pages are included: `index.html` (capture → screen → sign → QR) and `verify.html` (signature verification). Both pages must function with no network connection once the initial tile cache has been populated.
 
@@ -126,7 +126,7 @@ interface MapModule {
 interface TileSpec {
   id: "hansen" | "jrc";
   localPath: string;   // path within public/tiles/, e.g. "public/tiles/hansen_kintamani.tif"
-  version: string;     // e.g. "GFC-2024-v1.13" or "JRC/GFC2020/V1"
+  version: string;     // e.g. "GFC-2024-v1.12" or "JRC/GFC2020/V4"
   cacheKey: string;    // Cache API key
 }
 
@@ -151,36 +151,36 @@ Both rasters **must** be pre-clipped to the Kintamani bounding box before they a
 
 **Kintamani bounding box:** approximately 8.5°S–8.0°S, 114.8°E–115.6°E (i.e. `ulx=114.8 uly=-8.0 lrx=115.6 lry=-8.5` in GDAL convention).
 
-**Source tile for Hansen:** `Hansen_GFC-2024-v1.13_lossyear_00N_110E.tif`  
+**Source tile for Hansen:** `Hansen_GFC-2024-v1.12_lossyear_00N_110E.tif`  
 (Tile `00N_110E` covers 0°–10°S, 110°E–120°E; Kintamani at ~8°S 115°E falls within this tile.)
 
 **Source URL:**
 ```
-https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.13/Hansen_GFC-2024-v1.13_lossyear_00N_110E.tif
+https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_00N_110E.tif
 ```
 
 **Output filenames:**
 - `public/tiles/hansen_kintamani.tif` — clipped Hansen lossyear tile
-- `public/tiles/jrc_kintamani.tif` — clipped JRC GFC2020 V1 tile
+- `public/tiles/jrc_kintamani.tif` — clipped JRC GFC2020 V4 tile
 
 **Clip script:** `scripts/clip-tiles.sh` — committed to the repository, reproducible, with pinned source URLs and exact bbox. Example content:
 
 ```bash
 #!/usr/bin/env bash
 # scripts/clip-tiles.sh
-# Pre-clips Hansen GFC-2024-v1.13 and JRC GFC2020 V1 to Kintamani bbox.
+# Pre-clips Hansen GFC-2024-v1.12 and JRC GFC2020 V4 to Kintamani bbox.
 # Requires GDAL (gdal_translate). Run once before committing tiles.
 
 BBOX="-projwin 114.8 -8.0 115.6 -8.5 -projwin_srs EPSG:4326"
 
 # Hansen lossyear
-HANSEN_SRC="https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.13/Hansen_GFC-2024-v1.13_lossyear_00N_110E.tif"
+HANSEN_SRC="https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_00N_110E.tif"
 gdal_translate $BBOX \
   -of GTiff \
   /vsicurl/$HANSEN_SRC \
   public/tiles/hansen_kintamani.tif
 
-# JRC GFC2020 V1 — resolve exact URL from https://forobs.jrc.ec.europa.eu/GFC
+# JRC GFC2020 V4 — resolve exact URL from https://forobs.jrc.ec.europa.eu/GFC
 # and substitute below before running
 JRC_SRC="<JRC_TILE_URL>"
 gdal_translate $BBOX \
@@ -195,14 +195,14 @@ gdal_translate $BBOX \
 // src/config/datasets.ts
 export const DATASETS = {
   hansen: {
-    version: "GFC-2024-v1.13",
+    version: "GFC-2024-v1.12",
     localPath: "public/tiles/hansen_kintamani.tif",
-    cacheKey: "hansen-kintamani-GFC-2024-v1.13",
+    cacheKey: "hansen-kintamani-GFC-2024-v1.12",
   },
   jrc: {
-    version: "JRC/GFC2020/V1",
+    version: "JRC/GFC2020/V4",
     localPath: "public/tiles/jrc_kintamani.tif",
-    cacheKey: "jrc-kintamani-GFC2020-V1",
+    cacheKey: "jrc-kintamani-GFC2020-V4",
   },
 } as const;
 ```
@@ -218,8 +218,8 @@ type ScreeningResult = {
   label: string;
   /** Dataset versions used, written to PlotPassport. */
   datasets: {
-    hansen: string;   // e.g. "GFC-2024-v1.13"
-    jrc: string;      // e.g. "JRC/GFC2020/V1"
+    hansen: string;   // e.g. "GFC-2024-v1.12"
+    jrc: string;      // e.g. "JRC/GFC2020/V4"
   };
   /** Number of pixels classified as post-2020 loss pixels that intersect the polygon. */
   loss_pixel_count: number;
@@ -469,8 +469,8 @@ The standard GeoJSON representation. Coordinates are WGS-84 `[longitude, latitud
     "total_pixel_count": 449
   },
   "screening_datasets": {
-    "hansen": "GFC-2024-v1.13",
-    "jrc": "JRC/GFC2020/V1"
+    "hansen": "GFC-2024-v1.12",
+    "jrc": "JRC/GFC2020/V4"
   },
   "screening_label": "No recent forest loss detected",
   "screening_result": "no_loss",
@@ -494,7 +494,7 @@ Keys are sorted alphabetically in the canonical form used for signing and verifi
 
 | Cache name | Entries |
 |---|---|
-| `plot-passport-tiles-v1` | `public/tiles/hansen_kintamani.tif`, `public/tiles/jrc_kintamani.tif` (keyed by local path) |
+| `plot-passport-tiles-v2` | `public/tiles/hansen_kintamani.tif`, `public/tiles/jrc_kintamani.tif` (keyed by local path) |
 
 ### Known Keys config (`src/config/knownKeys.ts`)
 
