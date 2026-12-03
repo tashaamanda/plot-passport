@@ -7,7 +7,7 @@
  * Requirements: 1.1–1.7, 2.3, 2.4, 2.5, 3.2, 3.3
  */
 
-import { createMapModule, validatePolygon, COOPERATIVE_LABEL } from "./mapModule";
+import { createMapModule, validatePolygon, COOPERATIVE_LABEL, LEGEND_SOURCE_TEXT } from "./mapModule";
 import { forestScreener, type ScreeningResult } from "./forestScreener";
 import { createSigner, type GeoJSONPolygon, type PlotPassport } from "./signer";
 import { qrModule } from "./qrModule";
@@ -18,6 +18,7 @@ import { computePlotFacts, formatArea, formatCentre } from "./plotFacts";
 import { DEMO_LOCATIONS, DEMO_ZOOM } from "./config/demoLocations";
 import { initHeaderScroll } from "./headerScroll";
 
+export const TILES_READY_TEXT = "Offline data ready";
 export const SATELLITE_RISK_LABEL = "Satellite risk screening — pre-check only, not proof";
 
 const SCREENING_MESSAGES: Record<ScreeningResult["status"], string> = {
@@ -174,6 +175,8 @@ function main(): void {
   const jsonArea = $<HTMLTextAreaElement>("passport-json");
 
   $("coop-label").textContent = COOPERATIVE_LABEL;
+  $("map-coop").textContent = COOPERATIVE_LABEL;
+  $("data-source").textContent = LEGEND_SOURCE_TEXT;
   satelliteLabelEl.textContent = SATELLITE_RISK_LABEL;
 
   let savedPolygon: GeoJSONPolygon | null = null;
@@ -182,6 +185,7 @@ function main(): void {
   let hasPolygon = false;
   let drawing = false;
   const mapHint = $("map-hint");
+  const drawStrip = $("draw-strip");
 
   function refreshStep(): void {
     applyStep(
@@ -194,11 +198,21 @@ function main(): void {
     );
     btnSign.disabled = !(savedPolygon && screening && screening.status !== "unavailable");
     show(mapHint, !drawing && !hasPolygon);
+    show(drawStrip, drawing);
     // Once signed, the action bar must not overlay the QR card / download button.
     document.querySelector(".capture")?.classList.toggle("is-signed", passport !== null && !drawing);
   }
 
   map.init("map");
+
+  // Leaflet's top-left controls start below the top strip (+ the reserved drawing strip).
+  const mapWrap = document.querySelector<HTMLElement>(".map-wrap");
+  const topStrip = $("map-top");
+  const syncStripHeight = (): void => {
+    mapWrap?.style.setProperty("--strip-h", `${topStrip.offsetHeight}px`);
+  };
+  syncStripHeight();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncStripHeight).observe(topStrip);
 
   function clearOutputs(): void {
     errorEl.textContent = "";
@@ -253,14 +267,14 @@ function main(): void {
   // --- Service worker / tiles-ready ---------------------------------------
   function setTilesReady(): void {
     btnDraw.disabled = false;
-    tilesStatus.textContent = "Offline satellite data ready";
-    tilesStatus.className = "map-overlay";
+    tilesStatus.textContent = TILES_READY_TEXT;
+    tilesStatus.className = "";
     map.refreshOverlay(); // tiles just became available: draw the satellite data
   }
 
   function setTilesUnavailable(): void {
     tilesStatus.textContent = "Forest screening unavailable — please connect to Wi-Fi to download data";
-    tilesStatus.className = "map-overlay warn";
+    tilesStatus.className = "warn";
   }
 
   if ("serviceWorker" in navigator) {

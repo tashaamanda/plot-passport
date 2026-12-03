@@ -18,8 +18,13 @@
     <main class="capture">
       <div class="map-wrap">
         <div id="map"></div>
-        <p id="tiles-status" class="map-overlay pending" role="status">Preparing offline satellite data…</p>
-        <p id="map-hint" class="map-overlay">Tap Draw plot, then tap the map to place boundary points</p>
+        <div id="map-strips">
+          <div id="map-top" class="map-strip">
+            <span id="map-coop" class="cooperative-label">Koperasi Kopi Demo Kintamani — demo data</span>
+            <p id="tiles-status" class="pending" role="status">Preparing offline satellite data…</p>
+          </div>
+          <p id="draw-strip" class="hidden">Tap the map to place corners</p>
+        </div>
       </div>
       <div class="panel">
         <ol id="step-indicator" class="steps" aria-label="Progress">
@@ -29,6 +34,7 @@
           <li data-step="sign">4 Sign</li>
         </ol>
         <h2 id="step-text" class="step-title"></h2>
+        <p id="map-hint" class="step-hint">Tap Draw plot, then tap the map to place corners.</p>
         <ul id="plot-facts" class="plot-facts hidden" aria-label="Plot facts">
           <li id="plot-area"></li>
           <li id="plot-centre"></li>
@@ -39,6 +45,7 @@
           <button id="btn-demo-loss" class="btn-text" type="button">Plot near forest loss</button>
           <button id="btn-demo-intact" class="btn-text" type="button">Plot in intact forest</button>
         </div>
+        <p id="data-source" class="data-source">Data from Hansen GFC and JRC GFC2020, cached on this device</p>
         <div class="actions">
           <button id="btn-draw" class="btn" type="button" disabled>Draw plot</button>
           <button id="btn-close" class="btn" type="button">Close boundary</button>

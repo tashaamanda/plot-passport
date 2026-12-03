@@ -7,7 +7,7 @@ const OUT = "evidence/design";
 const SIZES = [[1280, 800], [390, 844]];
 const failed = [], errors = [], log = {};
 const browser = await chromium.launch();
-const ready = (page) => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 });
+const ready = (page) => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline data ready", null, { timeout: 60000 });
 const mapState = (page) => page.evaluate(() => {
   const c = document.querySelector(".satellite-canvas");
   if (!c) return null;

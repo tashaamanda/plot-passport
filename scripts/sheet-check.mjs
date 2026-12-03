@@ -9,7 +9,7 @@ for (const h of [844, 700]) {
   const ctx = await b.newContext({ viewport: { width: 390, height: h }, deviceScaleFactor: 2 });
   const page = await ctx.newPage();
   await page.goto(BASE + "/");
-  await page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 });
+  await page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline data ready", null, { timeout: 60000 });
   await page.waitForTimeout(2000);
   const draw = async (cxOff = 0, cyOff = -20, half = 45) => {
     await page.click("#btn-draw");
@@ -45,7 +45,7 @@ for (const h of [844, 700]) {
       m.clear = m.dlBottom <= m.barTop + 0.5 && m.dlBottom <= m.vh; res[`${h}_signed`] = m;
       await page.screenshot({ path: `${OUT}/sheet-signed-390x${h}.png` });
     }
-    await page.reload(); await page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 }); await page.waitForTimeout(1500);
+    await page.reload(); await page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline data ready", null, { timeout: 60000 }); await page.waitForTimeout(1500);
   }
   // outside coverage: zoom out and draw west of the dashed outline
   for (let i = 0; i < 9; i++) { await page.click(".leaflet-control-zoom-out", { force: true }).catch(() => {}); await page.waitForTimeout(100); }

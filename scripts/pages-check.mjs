@@ -12,7 +12,7 @@ page.on("requestfailed", (r) => failed.push(r.url()));
 page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });
-const ready = () => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 });
+const ready = () => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline data ready", null, { timeout: 60000 });
 const overlay = () => page.evaluate(() => { const c = document.querySelector(".satellite-canvas"); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; });
 await page.goto(origin + base); await ready();
 const sw = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return r.scope; });

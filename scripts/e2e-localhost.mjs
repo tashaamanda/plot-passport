@@ -20,7 +20,7 @@ const page = await ctx.newPage();
 page.on("pageerror", (e) => console.log("pageerror", e.message));
 await page.goto(BASE + "/");
 await page.waitForFunction(
-  () => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready",
+  () => document.getElementById("tiles-status")?.textContent === "Offline data ready",
   null,
   { timeout: 60000 }
 );

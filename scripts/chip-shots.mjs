@@ -6,7 +6,7 @@ const BASE = process.argv[2] ?? "http://localhost:4181";
 const OUT = "evidence/design";
 const LABEL = "Koperasi Kopi Demo Kintamani — demo data";
 const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
-const ready = (p) => p.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 });
+const ready = (p) => p.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline data ready", null, { timeout: 60000 });
 const rects = (p) => p.evaluate(() => {
   const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); const cs = getComputedStyle(e); if (cs.display === "none" || b.width === 0) return null; return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
   const chip = document.querySelector(".cooperative-label");

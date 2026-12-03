@@ -9,7 +9,7 @@ const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
 const page = await ctx.newPage();
 page.on("requestfailed", (r) => failed.push(r.url()));
 page.on("pageerror", (e) => errors.push(e.message));
-const ready = () => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 });
+const ready = () => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline data ready", null, { timeout: 60000 });
 const overlay = () => page.evaluate(() => { const c = document.querySelector(".satellite-canvas"); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let f = 0, l = 0; for (let i = 3; i < d.length; i += 4) { if (d[i] > 140) l++; else if (d[i] > 0) f++; } return { forestPx: f, lossPx: l }; });
 await page.goto(BASE + "/"); await ready();
 await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(2000);

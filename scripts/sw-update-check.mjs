@@ -12,7 +12,7 @@ const tileReqs = [], failed = [];
 ctx.on("request", (r) => { if (/\.tif$/.test(r.url())) tileReqs.push(r.url()); });
 ctx.on("requestfailed", (r) => failed.push(r.url()));
 const page = await ctx.newPage();
-const ready = () => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 });
+const ready = () => page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline data ready", null, { timeout: 60000 });
 const caches = () => page.evaluate(async () => { const o = {}; for (const k of await self.caches.keys()) o[k] = (await (await self.caches.open(k)).keys()).length; return o; });
 const tileKeys = () => page.evaluate(async () => (await (await self.caches.open("plot-passport-tiles-v3")).keys()).map((r) => r.url));
 const swId = async () => (await (await fetch(origin + base + "sw.js")).text()).match(/const BUILD_ID = "([^"]+)"/)[1];

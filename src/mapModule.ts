@@ -39,7 +39,7 @@ export const MIN_ZOOM = 8;
 export const MAX_ZOOM = 19;
 export const ZOOM_NOTE_TEXT = "Zoom in to see satellite data";
 export const LEGEND_FOREST_TEXT = "Forest in 2020";
-export const LEGEND_LOSS_TEXT = "Forest loss since 2021";
+export const LEGEND_LOSS_TEXT = "Loss since 2021";
 export const LEGEND_SOURCE_TEXT = "Data from Hansen GFC and JRC GFC2020, cached on this device";
 export const ERR_SELF_INTERSECTING = "Plot boundary must not cross itself";
 
@@ -158,42 +158,32 @@ export function createMapModule(): MapModule {
       });
       map.addControl(drawControl);
 
-      // Bottom-left stack (Leaflet puts later controls above earlier ones):
-      // metric scale at the bottom, the cooperative label above it.
-      L.control.scale({ imperial: false, metric: true, position: "bottomleft" }).addTo(map);
-      const LabelControl = L.Control.extend({
-        onAdd() {
-          const div = L.DomUtil.create("div", "cooperative-label");
-          // The full label is shown at every width (it wraps on narrow screens).
-          div.textContent = COOPERATIVE_LABEL;
-          div.title = COOPERATIVE_LABEL;
-          return div;
-        },
-      });
-      new LabelControl({ position: "bottomleft" }).addTo(map);
+      // Bottom strip (one slim paper strip, no cards): legend row, then scale (left) and the
+      // Leaflet credit (right). The co-op label and offline status are a strip in index.html.
+      const bottom = L.DomUtil.create("div", "map-bottom");
+      bottom.id = "map-bottom";
+      (container.parentElement ?? container).appendChild(bottom);
 
-      // Legend (bottom-right, above the attribution) and zoom note (top-left, below the tools).
-      const legendEl = L.DomUtil.create("div", "map-legend");
+      const legendEl = L.DomUtil.create("div", "map-legend", bottom);
       legendEl.setAttribute("aria-label", "Map legend");
       for (const [cls, text] of [
         ["forest", LEGEND_FOREST_TEXT],
         ["loss", LEGEND_LOSS_TEXT],
       ]) {
-        const row = L.DomUtil.create("div", "legend-row", legendEl);
-        L.DomUtil.create("span", `legend-swatch ${cls}`, row);
-        L.DomUtil.create("span", "legend-text", row).textContent = text;
+        const item = L.DomUtil.create("span", "legend-row", legendEl);
+        L.DomUtil.create("span", `legend-swatch ${cls}`, item);
+        L.DomUtil.create("span", "legend-text", item).textContent = text;
       }
-      L.DomUtil.create("p", "legend-source", legendEl).textContent = LEGEND_SOURCE_TEXT;
-      L.DomEvent.disableClickPropagation(legendEl);
-      L.DomEvent.on(legendEl, "click", () => legendEl.classList.toggle("expanded"));
-      const LegendControl = L.Control.extend({ onAdd: () => legendEl });
-      new LegendControl({ position: "bottomright" }).addTo(map);
-
-      const noteEl = L.DomUtil.create("div", "zoom-note");
+      const noteEl = L.DomUtil.create("div", "zoom-note", bottom);
       noteEl.textContent = ZOOM_NOTE_TEXT;
       noteEl.setAttribute("role", "status");
-      const NoteControl = L.Control.extend({ onAdd: () => noteEl });
-      new NoteControl({ position: "topleft" }).addTo(map);
+
+      // Metric scale and attribution live in the same strip (moved out of Leaflet's corners).
+      const scale = L.control.scale({ imperial: false, metric: true, position: "bottomleft" }).addTo(map);
+      bottom.appendChild(scale.getContainer()!);
+      const attribution = map.attributionControl.getContainer();
+      if (attribution) bottom.appendChild(attribution);
+
       const syncZoomUi = (): void => {
         const detailed = map!.getZoom() >= OVERLAY_MIN_ZOOM;
         legendEl.classList.toggle("hidden", !detailed);

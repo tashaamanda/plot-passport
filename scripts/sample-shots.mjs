@@ -37,7 +37,7 @@ for (const [w, h] of [[1280, 800], [390, 844]]) {
   }
   // capture: sign a plot with this fresh profile's key
   await page.goto(BASE + "/");
-  await page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline satellite data ready", null, { timeout: 60000 });
+  await page.waitForFunction(() => document.getElementById("tiles-status")?.textContent === "Offline data ready", null, { timeout: 60000 });
   await page.waitForTimeout(2000);
   await page.click("#btn-demo-intact"); await page.waitForTimeout(1200);
   await drawSquare(page, w < 768 ? 45 : 70);
