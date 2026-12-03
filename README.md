@@ -1,6 +1,6 @@
 # Plot Passport
 
-https://tashaamanda.github.io/plot-passport/
+https://tashaamanda.com/plot-passport/
 
 **Map a farm plot offline, pre-check it against real satellite forest data, and hand the buyer a signed passport they can verify.**
 
