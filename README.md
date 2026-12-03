@@ -8,13 +8,13 @@ Kiroween 2026 · Frankenstein category · built with Kiro
 
 > **About this demo.** Plot Passport is built for any farm, anywhere. For this demo we chose Kintamani, a coffee-growing highland in Bali, Indonesia, and a fictional co-op, "Koperasi Kopi Demo Kintamani". The co-op, its plots and its signing key are demo data. The map coordinates and the satellite data are real.
 >
-> The two forest datasets the app uses, Hansen Global Forest Change and JRC Global Forest Cover 2020, cover the whole world. The demo carries one region (central and north Bali) so it fits on a phone and works offline. A co-op in Colombia, Ethiopia or Vietnam would download its own region once over Wi-Fi, using the same script with a different map box. Nothing else changes: the same drawing, screening, signing and verifying work everywhere.
+> The two forest datasets the app uses, Hansen Global Forest Change and JRC Global Forest Cover 2020, cover the whole world. The demo carries one region (central and north Bali) so it fits on a phone and works offline. A co-op in Colombia, Ethiopia or Vietnam would clip its own region with the same script, using a different map box. Nothing else changes: the same drawing, screening, signing and verifying work everywhere.
 >
 > Plot Passport gives a pre-check, not proof, and it does not claim EUDR compliance.
 
 ## Why
 
-From 30 December 2026, most EU importers of coffee, cocoa, palm oil, soy, cattle, rubber and wood must show where it was grown, down to the plot, and that the land was not deforested after 2020 (EU Deforestation Regulation, as amended by Regulation (EU) 2025/2650). The data has to start with the farm. Smallholder coffee farms are often on hillsides with weak or no signal, and the co-op field officer is the person who can map them.
+From 30 December 2026, large and medium companies placing coffee, cocoa, palm oil, soy, cattle, rubber or wood on the EU market must show where it was grown, down to the plot, and that the land was not deforested after 2020 (EU Deforestation Regulation, as amended by Regulation (EU) 2025/2650; the smallest companies follow from 30 June 2027). The data has to start with the farm. Smallholder coffee farms are often on hillsides with weak or no signal, and the co-op field officer is the person who can map them.
 
 ## What it does
 
@@ -65,7 +65,7 @@ Both are global. `scripts/clip-tiles.sh` clips them to one box (here 114.8–115
 
 The whole build ran through Kiro. Everything is in [`/.kiro`](.kiro):
 
-- **Spec-driven development:** `requirements.md` (8 requirements in EARS form), `design.md` and `tasks.md` (19 tasks, with checkpoints at 6, 12, 15, 18 and 19). Task 12 stopped the build until the forest screener's results were signed off, before any UI was written.
+- **Spec-driven development:** `requirements.md` (8 requirements in EARS form), `design.md` and `tasks.md` (19 tasks plus one follow-up fix task, 16A, with checkpoints at 6, 12, 15, 18 and 19). Task 12 stopped the build until the forest screener's results were signed off, before any UI was written.
 - **Steering:** `product.md` (demo-data rule, the four fixed labels), `tech.md` (stack, offline, secure-context and no-base-map rules), `data-rules.md` (pinned dataset versions, clipping, synthetic plots only).
 - **Agent hook:** `hooks/vitest-on-save.json` runs the test suite every time a file under `src/` is saved.
 - **Property-based tests** with fast-check, derived from the requirements, alongside unit and end-to-end tests.
@@ -75,7 +75,7 @@ See the Devpost write-up for the full story.
 ## Honest limits
 
 - The co-op, plots and key are fictional. Coordinates and satellite data are real.
-- The planned cross-check against Whisp (FAO's open screening tool) was not run: it needs credentials we did not have (evidence/whisp-blocked.md).
+- The planned cross-check against Whisp (the open-source screening tool from FAO's Forest Data Partnership) was not run: it needs credentials we did not have (evidence/whisp-blocked.md).
 - Satellite screening at 10 to 30 m misses small clearings and can flag shade trees. It is a pre-check to prompt a closer look, not a verdict.
 - Walking the boundary with GPS, key registration for co-ops and multi-region downloads are next.
 
