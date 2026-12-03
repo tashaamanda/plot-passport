@@ -1,5 +1,6 @@
 // src/config/knownKeys.ts
-// Phase 1 demo key — replace with the actual generated public key before distribution
+// Demo public key generated at http://localhost:5173 (keys are per origin).
+// Public key only; no private material.
 export const KNOWN_KEYS: string[] = [
-  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "vtRrWQ8yP8LHcNqLfW06Hv0tsrw10e-tJa5XbtQ2xLw",
 ];
