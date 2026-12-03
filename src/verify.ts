@@ -225,7 +225,11 @@ export function initVerifierPage(): void {
     void submit(input?.value ?? "");
   });
 
-  btnUpload?.addEventListener("click", () => fileInput?.click());
+  // Must stay synchronous: iOS Safari only opens the picker inside the tap's user activation.
+  btnUpload?.addEventListener("click", () => {
+    if (fileInput) fileInput.value = ""; // choosing the same file again must still fire "change"
+    fileInput?.click();
+  });
   document.getElementById("btn-sample")?.addEventListener("click", () => {
     setText("scan-error", "");
     void loadSample(SAMPLE_VALID_PATH, submit);
@@ -239,7 +243,9 @@ export function initVerifierPage(): void {
     const file = fileInput.files?.[0];
     if (!file) return;
     try {
-      await submit(await file.text());
+      const text = await file.text();
+      fileInput.value = ""; // allow re-selecting the same file
+      await submit(text);
     } catch {
       renderResult({ valid: false, passport: null, errorMessage: "Could not read file", knownKeyResult: null });
     }

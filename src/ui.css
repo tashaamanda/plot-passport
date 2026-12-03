@@ -94,6 +94,21 @@ body {
 }
 h1, h2, h3, p { margin: 0; }
 .hidden { display: none !important; }
+/* Off-screen but still rendered: iOS Safari can ignore click() on display:none file inputs. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* Status icon: shared mask box. Colour comes from currentColor. */
 .status-icon,

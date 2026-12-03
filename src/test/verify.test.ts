@@ -218,3 +218,29 @@ describe("verify page", () => {
     expect(text("disclaimer")).toBe(Disclaimer);
   });
 });
+
+describe("Upload JSON control (mobile Safari)", () => {
+  it("uses a rendered (not display:none) file input and a plain button", () => {
+    const input = html.match(/<input id="passport-file"[^>]*>/)![0];
+    expect(input).toContain("visually-hidden");
+    expect(input).not.toMatch(/class="([^"]* )?hidden[ "]/);
+    expect(html).toMatch(/<button id="btn-upload"/);
+  });
+
+  it("click handler opens the picker synchronously and selecting a file verifies it and resets the input", async () => {
+    document.body.innerHTML = bodyMarkup;
+    const { initVerifierPage } = await import("../verify");
+    initVerifierPage();
+    const fileInput = document.getElementById("passport-file") as HTMLInputElement;
+    const clickSpy = vi.spyOn(fileInput, "click").mockImplementation(() => {});
+    document.getElementById("btn-upload")!.click();
+    expect(clickSpy).toHaveBeenCalledTimes(1); // same tick: no await before click()
+
+    const sample = readFileSync(resolve(__dirname, "../../public/demo/sample-passport.json"), "utf8");
+    const file = new File([sample], "p.json", { type: "application/json" });
+    Object.defineProperty(fileInput, "files", { value: [file], configurable: true });
+    fileInput.dispatchEvent(new Event("change"));
+    await vi.waitFor(() => expect(document.getElementById("verify-result")!.classList.contains("hidden")).toBe(false));
+    expect(fileInput.value).toBe("");
+  });
+});
