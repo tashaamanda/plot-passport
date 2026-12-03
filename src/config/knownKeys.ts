@@ -5,4 +5,6 @@ export const KNOWN_KEYS: string[] = [
   "vtRrWQ8yP8LHcNqLfW06Hv0tsrw10e-tJa5XbtQ2xLw",
   // Signs public/demo/sample-passport.json (throwaway key, private key discarded).
   "1OUcbBRpCEa3Ab2rKYWW3zzI2cQRdnMjzsVtxHAmQ5c",
+  // Tasha's demo iPhone (hosted origin)
+  "xKB5SpMB8i0wEdo18tyq9YX1SeCuohrEhzS0fVQf6UU",
 ];
