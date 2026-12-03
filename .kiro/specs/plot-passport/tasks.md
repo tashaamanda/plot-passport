@@ -276,7 +276,7 @@ Implement Plot Passport as a static TypeScript SPA (Vite build, `index.html` + `
 - [x] 18. Checkpoint — all tests pass end to end
   - Run `npx vitest --run`. Confirm the full test suite passes (unit, property, and integration tests). Ask the user if any failures arise before proceeding to the final checkpoint.
 
-- [-] 19. Final checkpoint — complete and ready for submission
+- [x] 19. Final checkpoint — complete and ready for submission
   - Run `npx vitest --run`; confirm all tests pass.
   - Confirm `evidence/whisp-comparison.md` (or `evidence/whisp-blocked.md`) and `evidence/timing-log.md` are present and complete.
   - Confirm `evidence/timing-log.md` notes that the mkcert root certificate was removed from the test device.
