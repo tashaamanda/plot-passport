@@ -1,6 +1,49 @@
 import { defineConfig, type Plugin } from "vite";
 import { resolve } from "path";
-import { existsSync, readdirSync } from "fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "fs";
+import { execSync } from "child_process";
+import { stampSw } from "./src/buildId";
+
+/**
+ * CI (GITHUB_SHA): first 12 hex chars of the commit, deterministic.
+ * Local: short git HEAD plus a base-36 timestamp, so rebuilding a dirty tree at the
+ * same HEAD still changes sw.js. Without git: the timestamp alone.
+ */
+function resolveBuildId(): string {
+  const sha = process.env.GITHUB_SHA?.trim().slice(0, 12);
+  if (sha) return sha;
+  const stamp = Date.now().toString(36);
+  try {
+    const head = execSync("git rev-parse --short=12 HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    return head ? `${head}-${stamp}` : stamp;
+  } catch {
+    return stamp;
+  }
+}
+
+/**
+ * Writes the build ID into <outDir>/sw.js (the copy of public/sw.js) once the
+ * bundle and public/ copy are finished, so sw.js bytes change on every deploy.
+ * Throws if the stamp does not take effect, failing the build.
+ */
+function stampServiceWorker(): Plugin {
+  let outDir = "dist";
+  return {
+    name: "plot-passport-stamp-sw",
+    apply: "build",
+    enforce: "post",
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const file = resolve(outDir, "sw.js");
+      if (!existsSync(file)) throw new Error(`stampServiceWorker: ${file} not found`);
+      const id = resolveBuildId();
+      writeFileSync(file, stampSw(readFileSync(file, "utf8"), id));
+      console.log(`[stamp-sw] sw.js stamped with build ID ${id}`);
+    },
+  };
+}
 
 /**
  * Emits `precache-manifest.json` listing every built file (HTML, JS chunks
@@ -38,7 +81,7 @@ export default defineConfig(({ command }) => {
   const base = process.env.VITE_BASE ?? (command === "build" ? "/plot-passport/" : "/");
   return {
     base,
-    plugins: [precacheManifest(base)],
+    plugins: [precacheManifest(base), stampServiceWorker()],
     build: {
       rollupOptions: {
         input: {

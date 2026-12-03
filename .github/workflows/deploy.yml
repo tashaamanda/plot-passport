@@ -46,6 +46,13 @@ jobs:
           test -f dist/tiles/jrc_kintamani.tif
           test -f dist/demo/sample-passport.json
 
+      - name: Check the service worker is stamped with the commit
+        run: |
+          if grep -q '__BUILD_ID__' dist/sw.js; then echo 'sw.js is not stamped'; exit 1; fi
+          grep -Eq 'plot-passport-shell-\$\{BUILD_ID\}' dist/sw.js
+          grep -Eq 'const BUILD_ID = "[0-9a-f]{12}";' dist/sw.js
+          grep -q "const BUILD_ID = \"${GITHUB_SHA:0:12}\";" dist/sw.js
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

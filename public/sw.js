@@ -26,8 +26,15 @@
 
 const CACHE_NAME = "plot-passport-tiles-v3";
 
-/** App-shell cache (HTML, JS/CSS, lazy geotiff decoder chunks). */
-const SHELL_CACHE = "plot-passport-shell-v9";
+/**
+ * Build ID, stamped into this file by the `stampServiceWorker` plugin in
+ * vite.config.ts on every build, so sw.js changes on every deploy and browsers
+ * re-run install. Dev and unbuilt use the literal placeholder.
+ */
+const BUILD_ID = "__BUILD_ID__";
+
+/** App-shell cache (HTML, JS/CSS, lazy geotiff decoder chunks), one per build. */
+const SHELL_CACHE = `plot-passport-shell-${BUILD_ID}`;
 
 /** Emitted at build time by the precacheManifest plugin in vite.config.ts. */
 /**
