@@ -1,6 +1,6 @@
 # Plot Passport
 
-https://<user>.github.io/plot-passport/
+https://tashaamanda.github.io/plot-passport/
 
 **Map a farm plot offline, pre-check it against real satellite forest data, and hand the buyer a signed passport they can verify.**
 
@@ -8,7 +8,7 @@ Kiroween 2026 · Frankenstein category · built with Kiro
 
 > **About this demo.** Plot Passport is built for any farm, anywhere. For this demo we chose Kintamani, a coffee-growing highland in Bali, Indonesia, and a fictional co-op, "Koperasi Kopi Demo Kintamani". The co-op, its plots and its signing key are demo data. The map coordinates and the satellite data are real.
 >
-> The two forest datasets the app uses, Hansen Global Forest Change and JRC Global Forest Cover 2020, cover the whole world. The demo carries one region (central and north Bali) so it fits on a phone and works offline. A co-op in Colombia, Ethiopia or Vietnam would clip its own region with the same script, using a different map box. Nothing else changes: the same drawing, screening, signing and verifying work everywhere.
+> The two forest datasets the app uses, Hansen Global Forest Change and JRC Global Forest Cover 2020, cover the whole world. The demo carries one region (central and north Bali) so it fits on a phone and works offline. A co-op in Colombia, Ethiopia or Vietnam would clip its own region with the same script, after changing the map box and the source tiles. Nothing else changes: the same drawing, screening, signing and verifying work everywhere.
 >
 > Plot Passport gives a pre-check, not proof, and it does not claim EUDR compliance.
 
@@ -75,7 +75,7 @@ See the Devpost write-up for the full story.
 ## Honest limits
 
 - The co-op, plots and key are fictional. Coordinates and satellite data are real.
-- The planned cross-check against Whisp (the open-source screening tool from FAO's Forest Data Partnership) was not run: it needs credentials we did not have (evidence/whisp-blocked.md).
+- The planned cross-check against Whisp (FAO's open-source Open Foris screening tool) was not run: it needs credentials we did not have (evidence/whisp-blocked.md).
 - Satellite screening at 10 to 30 m misses small clearings and can flag shade trees. It is a pre-check to prompt a closer look, not a verdict.
 - Walking the boundary with GPS, key registration for co-ops and multi-region downloads are next.
 
