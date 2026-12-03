@@ -39,7 +39,7 @@ On the hosted site every browser creates its own signing key, so only the sample
 
 ## Why Frankenstein
 
-It stitches together parts that don't usually meet: a phone browser working offline, 10 to 30-metre satellite rasters decoded on the device, geometry checks, Ed25519 signatures, QR codes and EU trade rules. Together they produce one small file a buyer can trust as far as it deserves, and no further.
+Plot Passport stitches together parts that were never built to meet. Satellite forest data made for scientists, decoded on a phone in a field with no signal. Digital signatures from software security, in the hands of a co-op field officer. EU trade law, turned into one JSON file and a QR code. Each part is ordinary on its own. Stitched together, they give a buyer one small file they can trust as far as it deserves, and no further.
 
 ## Run it
 
